@@ -48,7 +48,7 @@ export default async function Leads({ searchParams }: { searchParams: Promise<Re
             {(leads ?? []).map((l) => (
               <tr key={l.id}>
                 <td className="p-3">{new Date(l.created_at).toLocaleDateString('en-GB')}</td>
-                <td className="p-3"><div className="font-medium">{l.name}</div><div className="text-ink-soft">{l.company} · {l.email}</div></td>
+                <td className="p-3"><div className="font-medium"><a className="underline" href={`/admin/leads/${l.id}`}>{l.name}</a></div><div className="text-ink-soft">{l.company} · {l.email}</div></td>
                 <td className="p-3 uppercase">{l.market}</td><td className="p-3">{l.enquiry_type}</td>
                 <td className="p-3">{(l.services as string[]).join(', ') || 'Full function'}</td>
                 <td className="p-3">

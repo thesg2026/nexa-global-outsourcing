@@ -57,3 +57,13 @@ export function vacancyOpen(v: { status: string; opens_at: string | null; closes
 }
 
 export { seed };
+
+export type PublicContact = { email?: string; whatsapp?: string; phone_display?: string; address?: string; linkedin?: string; facebook?: string; instagram?: string; x?: string };
+
+/** Public contact details from site_settings, falling back to environment values before they are entered in the admin. */
+export const getContact = cache(async (): Promise<PublicContact> => {
+  const env: PublicContact = { email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || undefined, whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || undefined };
+  if (!supabaseConfigured()) return env;
+  const { data } = await publicClient().from('site_settings').select('value').eq('key', 'public.contact').maybeSingle();
+  return { ...env, ...Object.fromEntries(Object.entries((data?.value ?? {}) as Record<string, string>).filter(([, v]) => v)) };
+});

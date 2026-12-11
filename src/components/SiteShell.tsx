@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Header from './Header';
-import { getServices, seed } from '@/lib/data';
-import { SITE, whatsappHref, quoteHref } from '@/lib/site';
+import { getServices, getContact, seed } from '@/lib/data';
+import { SITE, quoteHref } from '@/lib/site';
 
 export default async function SiteShell({ children }: { children: React.ReactNode }) {
   const services = await getServices();
@@ -29,7 +29,9 @@ export default async function SiteShell({ children }: { children: React.ReactNod
     { label: 'About', href: '/about' },
   ];
 
-  const wa = whatsappHref();
+  const contact = await getContact();
+  const wa = contact.whatsapp ? `https://wa.me/${contact.whatsapp.replace(/\D/g, '')}` : null;
+  const socials = (['linkedin', 'facebook', 'instagram', 'x'] as const).filter((k) => contact[k]);
   return (
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2">Skip to content</a>
@@ -40,10 +42,16 @@ export default async function SiteShell({ children }: { children: React.ReactNod
           <div>
             <p className="font-serif text-2xl text-white">NEXA</p>
             <p className="mt-3 text-sm text-warm-300">{SITE.historyLine}. Outsourced accounting and finance, delivered from Nepal.</p>
+            <ul className="mt-4 space-y-1 text-sm text-warm-300">
+              {contact.email && <li><a className="hover:text-gold" href={`mailto:${contact.email}`}>{contact.email}</a></li>}
+              {contact.phone_display && <li>{contact.phone_display}</li>}
+              {contact.address && <li>{contact.address}</li>}
+              {socials.map((k) => <li key={k}><a className="capitalize hover:text-gold" href={contact[k]} rel="noopener noreferrer">{k}</a></li>)}
+            </ul>
           </div>
           <FooterCol title="Services" links={core.slice(0, 7).map((s) => [s.name, `/services/${s.slug}`])} />
           <FooterCol title="Who we help" links={[['Accounting firms', '/who-we-help/accounting-firms'], ['Businesses', '/who-we-help/businesses'], ...seed.markets.map((m) => [m.name, `/markets/${m.path}`] as [string, string])]} />
-          <FooterCol title="Company" links={[['About', '/about'], ['Why NEXA', '/why-nexa'], ['Contact', '/contact'], ['Careers', '/careers'], ['Resources', '/resources'], ['Request a quote', quoteHref()]]} />
+          <FooterCol title="Company" links={[['About', '/about'], ['Why NEXA', '/why-nexa'], ['Contact', '/contact'], ['Careers', '/careers'], ['Resources', '/resources'], ['FAQs', '/resources/faqs'], ['Request a quote', quoteHref()]]} />
         </div>
         <div className="border-t border-white/10">
           <div className="container-x flex flex-col gap-2 py-6 text-xs text-warm-300 md:flex-row md:justify-between">

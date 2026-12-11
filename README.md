@@ -2,7 +2,7 @@
 
 Next.js (App Router, TypeScript, Tailwind) on Vercel, with Supabase Auth, Postgres and Storage.
 
-## Status: first-pass scaffold, not yet run
+## Status: work in progress, not built or run, NOT live
 
 This code was written without being able to install dependencies, so it has **not been built, type-checked against Next/Supabase types, or run**. Treat the first `npm install && npm run typecheck && npm run build` as the first test, and expect some fixes.
 
@@ -10,22 +10,25 @@ This code was written without being able to install dependencies, so it has **no
 
 | Area | Where |
 | --- | --- |
-| Schema, RLS, storage | `supabase/migrations/0001..0003` |
-| Catalogue seed (14 core services, 16 workstreams, 6 engagement models, 27 industries, 3 markets) | `src/content/seed.ts`, `scripts/seed.ts` |
-| Public pages: home, services hub/detail, pricing, industries, markets, who-we-help, quote form, careers list/detail/apply, static pages, 404, sitemap, robots | `src/app/(site)` |
-| Enquiry and application APIs (validation, honeypot, optional Turnstile, idempotent retries, private CV upload) | `src/app/api` |
+| Schema, RLS, storage, publish/restore functions | `supabase/migrations/0001..0006` (all applied to the Supabase project) |
+| Catalogue seed (14 core services, 16 workstreams, 6 engagement models, 27 industries, 3 markets) | `src/content/seed.ts`, `scripts/seed.ts` (not yet run) |
+| Public site: home, services, pricing, industries, markets, who-we-help, quote form, careers (list, role, apply), resources hub, articles/case stories/samples, FAQs, editable static pages, 404, sitemap, robots | `src/app/(site)` |
+| Enquiry and application APIs: validation, honeypot, optional Turnstile, idempotent retries, private CV upload, server-side open/closed check | `src/app/api` |
 | Email queue worker with retry/backoff, orphan cleanup | `src/app/api/cron`, `vercel.json` |
-| Admin: sign-in, dashboard, leads (status, filters), applications (stage, signed CV links, audit) | `src/app/admin` |
+| Admin sign-in, password reset, invitations, TOTP MFA for privileged roles and publishers | `src/app/admin/login`, `reset`, `security`, `src/app/auth/callback` |
+| Admin content: pages with revisions (save, review, publish, restore, mobile preview), services, rates with publisher approval, industries and markets, FAQs, resources and proof, media library, contact settings | `src/app/admin/*` |
+| Admin operations: leads (list, detail, notes, assignment, follow-up, duplicates, CSV export), vacancies (create, schedule in a time zone, publish/close), applications (candidate page, notes, stage, signed CV links), users (invite, roles, markets, offboarding), activity (audit log, failed emails with retry) | `src/app/admin/*` |
 
-## Not built yet (from the brief)
+## Still not done
 
-- Admin editors: pages/layout, services and pricing, industries and markets, resources and proof, media library, navigation and settings, users and activity, vacancy create/publish, lead notes/assignment/export.
-- Content workflow (draft, review, publish, revisions, restore) and on-demand revalidation on publish. The tables exist; the UI and publish action do not.
-- MFA enforcement, staff invitations, offboarding screens.
-- Resources hub and articles, case studies, sample deliverables, careers filters beyond search, WhatsApp/contact details (need NEXA values).
-- Hero photography, real copy, team profiles, credentials: all pending NEXA approval. Pages say so rather than inventing claims.
-- Industry and market pages are templated; example deliverables per industry need NEXA-approved content.
-- Figma designs, Lighthouse reports, restore check, operator guide.
+- Everything is unrun: no install, build, type-check or browser test has happened, because package installs were blocked. Expect fixes on the first build.
+- Seed not loaded, no staff user created, no content published. The public site therefore shows reviewed defaults and "Custom quote" everywhere.
+- Navigation menu structure is generated from the catalogue, not editable in the admin. Redirect management is not built.
+- Page layout is a fixed set of blocks (headings, text, lists, notes, buttons); there is no drag-and-drop section builder.
+- Industry and market pages are templated; example deliverables per sector need NEXA-approved content.
+- Real copy, photography, team profiles, credentials, client proof, privacy and terms text, retention period, contact details: all pending NEXA.
+- Not done from the brief: Figma designs, Lighthouse and accessibility audit runs, cross-browser tests, backup/restore drill, operator guide, launch checklist.
+- Automated tests do not exist yet.
 
 ## Content rules followed
 
@@ -38,7 +41,7 @@ This code was written without being able to install dependencies, so it has **no
 
 1. `npm install`
 2. Copy `.env.example` to `.env.local` and fill in values (never commit them).
-3. Apply migrations to a **non-production** Supabase project first, in order. Run `npm run seed` (loads everything as draft).
+3. Migrations 0001 to 0006 are already applied to the `nexa-global-outsourcing` Supabase project. For any other project, apply them in order. Run `npm run seed` (loads everything as draft).
 4. Create the first staff user in Supabase Auth, then insert a `staff_profiles` row with role `super_admin`.
 5. In Vercel, set Production and Preview env vars separately so previews use non-production data. Set `CRON_SECRET`.
 

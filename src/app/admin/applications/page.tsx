@@ -35,7 +35,7 @@ export default async function Applications({ searchParams }: { searchParams: Pro
             {(data ?? []).length === 0 && <tr><td colSpan={5} className="p-6 text-center text-ink-soft">No applications yet.</td></tr>}
             {(data ?? []).map((a: any) => (
               <tr key={a.id}>
-                <td className="p-3">{a.reference}</td>
+                <td className="p-3"><a className="underline" href={`/admin/applications/${a.id}`}>{a.reference}</a></td>
                 <td className="p-3"><div className="font-medium">{a.full_name}</div><div className="text-ink-soft">{a.email}</div></td>
                 <td className="p-3">{a.vacancies?.title}</td>
                 <td className="p-3"><a className="underline" href={`/admin/applications/${a.id}/cv`} target="_blank" rel="noreferrer">Open CV</a></td>
