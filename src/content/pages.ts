@@ -3,6 +3,14 @@ import { SITE } from '@/lib/site';
 
 // Default copy for editable pages. Used until a revision is published from the admin editor. All copy is a draft for NEXA approval.
 export const defaultPages: Record<string, { title: string; description: string; blocks: Block[] }> = {
+  // Homepage hero copy: first heading is the headline, first paragraph is the supporting text.
+  home: {
+    title: 'Home', description: 'One outsourcing partner for your entire finance operation: bookkeeping, payroll support, month-end reporting and CFO support.',
+    blocks: [
+      { type: 'heading', level: 2, text: 'One Outsourcing Partner for Your Entire Finance Operation' },
+      { type: 'paragraph', text: 'From daily bookkeeping and payroll support to month-end reporting and CFO support, NEXA brings the work together under one accountable team. Work with us directly or as your white-label delivery partner.' },
+    ],
+  },
   about: {
     title: 'About NEXA', description: 'NEXA is a Nepal-based outsourced accounting and finance partner for businesses and accounting firms.',
     blocks: [

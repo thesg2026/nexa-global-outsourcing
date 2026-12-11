@@ -1,7 +1,8 @@
 import { z } from 'zod';
+import { isSafeHref } from './pure';
 
 // Structured, style-locked content blocks. Copy is plain text only (no HTML), so editors cannot break the design or inject markup.
-const href = z.string().max(300).refine((h) => h.startsWith('/') || h.startsWith('https://') || h.startsWith('mailto:'), 'Link must start with /, https:// or mailto:');
+const href = z.string().max(300).refine((h) => isSafeHref(h), 'Link must be a site path, https:// or mailto: address');
 
 export const blockSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('heading'), text: z.string().min(1).max(200), level: z.union([z.literal(2), z.literal(3)]) }),

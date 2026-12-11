@@ -13,7 +13,7 @@ export default async function AdminNav() {
   const items: [string, string][] = [['Dashboard', '/admin']];
   if (sales) items.push(['Leads', '/admin/leads']);
   if (recruiting) items.push(['Vacancies', '/admin/vacancies'], ['Applications', '/admin/applications']);
-  if (editor) items.push(['Pages', '/admin/pages'], ['Services & pricing', '/admin/services'], ['Industries & markets', '/admin/industries'], ['Resources & proof', '/admin/resources'], ['FAQs', '/admin/faqs'], ['Media', '/admin/media'], ['Settings', '/admin/settings']);
+  if (editor) items.push(['Pages', '/admin/pages'], ['Services & pricing', '/admin/services'], ['Industries & markets', '/admin/industries'], ['Resources & proof', '/admin/resources'], ['FAQs', '/admin/faqs'], ['Media', '/admin/media'], ['Navigation', '/admin/navigation'], ['Redirects', '/admin/redirects'], ['Settings', '/admin/settings']);
   if (s.role === 'super_admin') items.push(['Users', '/admin/users'], ['Activity', '/admin/activity']);
   return (
     <nav aria-label="Admin" className="container-x flex flex-wrap items-center gap-x-4 gap-y-1 pb-3 text-sm">

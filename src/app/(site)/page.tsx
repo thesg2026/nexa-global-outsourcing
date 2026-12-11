@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { getServices, seed } from '@/lib/data';
 import { SITE, quoteHref } from '@/lib/site';
+import { loadPage } from '@/lib/pages';
 
 export const revalidate = 300;
 
@@ -13,15 +14,16 @@ const steps = [
 
 export default async function Home() {
   const core = (await getServices()).filter((s) => s.kind === 'core').slice(0, 8);
+  const home = await loadPage('home');
+  const headline = home?.blocks.find((b) => b.type === 'heading');
+  const sub = home?.blocks.find((b) => b.type === 'paragraph');
   return (
     <>
       <section className="bg-navy text-white">
         <div className="container-x py-20 md:py-28">
           <p className="text-sm font-semibold uppercase tracking-widest text-gold">{SITE.historyLine}</p>
-          <h1 className="mt-4 max-w-3xl font-serif text-4xl !text-white md:text-5xl">One Outsourcing Partner for Your Entire Finance Operation</h1>
-          <p className="mt-5 max-w-2xl text-lg text-warm-300">
-            From daily bookkeeping and payroll support to month-end reporting and CFO support, NEXA brings the work together under one accountable team. Work with us directly or as your white-label delivery partner.
-          </p>
+          <h1 className="mt-4 max-w-3xl font-serif text-4xl !text-white md:text-5xl">{headline?.type === 'heading' ? headline.text : 'One Outsourcing Partner for Your Entire Finance Operation'}</h1>
+          <p className="mt-5 max-w-2xl text-lg text-warm-300">{sub?.type === 'paragraph' ? sub.text : ''}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href={quoteHref({ type: 'quote', client: 'business' })} className="btn-gold">Request an Outsourcing Quote</Link>
             <Link href={quoteHref({ type: 'partnership', client: 'accounting_firm' })} className="btn border border-white text-white hover:bg-white hover:text-navy">Discuss White-Label Support</Link>

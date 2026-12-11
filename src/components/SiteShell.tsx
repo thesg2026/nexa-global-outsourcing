@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Header from './Header';
-import { getServices, getContact, seed } from '@/lib/data';
+import { getServices, getContact, getNav, seed } from '@/lib/data';
 import { SITE, quoteHref } from '@/lib/site';
 
 export default async function SiteShell({ children }: { children: React.ReactNode }) {
@@ -10,7 +10,8 @@ export default async function SiteShell({ children }: { children: React.ReactNod
   services.filter((s) => s.kind === 'workstream').forEach((s) => pages.set(s.page, seed.workstreamPages[s.page] ?? s.page));
   const grouped = Object.entries(seed.industryGroups);
 
-  const groups = [
+  const nav = await getNav();
+  const base = [
     { label: 'Services', href: '/services', columns: [
       { title: 'Core services', items: core.map((s) => ({ label: s.name, href: `/services/${s.slug}` })) },
       { title: 'Specialist workstreams', items: [...pages].map(([slug, label]) => ({ label, href: `/services/${slug}` })) },
@@ -28,6 +29,12 @@ export default async function SiteShell({ children }: { children: React.ReactNod
     { label: 'Pricing', href: '/pricing' },
     { label: 'About', href: '/about' },
   ];
+  const o = nav.groups ?? {};
+  const rank = (l: string) => { const i = (nav.order ?? []).indexOf(l); return i === -1 ? 99 : i; };
+  const groups = base
+    .filter((g) => !o[g.label]?.hidden)
+    .sort((a, b) => rank(a.label) - rank(b.label))
+    .map((g) => ({ ...g, label: o[g.label]?.label || g.label, href: o[g.label]?.href || g.href }));
 
   const contact = await getContact();
   const wa = contact.whatsapp ? `https://wa.me/${contact.whatsapp.replace(/\D/g, '')}` : null;
@@ -35,7 +42,7 @@ export default async function SiteShell({ children }: { children: React.ReactNod
   return (
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2">Skip to content</a>
-      <Header groups={groups} />
+      <Header groups={groups} cta={nav.cta || 'Request a Quote'} />
       <main id="main">{children}</main>
       <footer className="mt-24 bg-navy text-warm">
         <div className="container-x grid gap-10 py-14 md:grid-cols-4">

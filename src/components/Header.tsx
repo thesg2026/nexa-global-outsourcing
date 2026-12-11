@@ -7,7 +7,7 @@ import { quoteHref } from '@/lib/site';
 type Item = { label: string; href: string };
 type Group = { label: string; href: string; columns?: { title: string; items: Item[] }[] };
 
-export default function Header({ groups }: { groups: Group[] }) {
+export default function Header({ groups, cta = 'Request a Quote' }: { groups: Group[]; cta?: string }) {
   const [open, setOpen] = useState<string | null>(null);
   const [mobile, setMobile] = useState(false);
   const ref = useRef<HTMLElement>(null);
@@ -58,7 +58,7 @@ export default function Header({ groups }: { groups: Group[] }) {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Link href={quoteHref()} className="btn-gold hidden sm:inline-flex">Request a Quote</Link>
+          <Link href={quoteHref()} className="btn-gold hidden sm:inline-flex">{cta}</Link>
           <button className="btn lg:hidden" aria-label={mobile ? 'Close menu' : 'Open menu'} aria-expanded={mobile} onClick={() => setMobile(!mobile)}>
             {mobile ? <X /> : <Menu />}
           </button>
@@ -72,7 +72,7 @@ export default function Header({ groups }: { groups: Group[] }) {
               <li key={g.label}><Link href={g.href} onClick={() => setMobile(false)} className="flex min-h-12 items-center text-base font-medium text-navy">{g.label}</Link></li>
             ))}
           </ul>
-          <Link href={quoteHref()} onClick={() => setMobile(false)} className="btn-gold mt-4 w-full">Request a Quote</Link>
+          <Link href={quoteHref()} onClick={() => setMobile(false)} className="btn-gold mt-4 w-full">{cta}</Link>
         </nav>
       )}
     </header>
