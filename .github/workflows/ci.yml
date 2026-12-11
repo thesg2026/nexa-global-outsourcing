@@ -11,8 +11,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 22, cache: npm }
-      - run: npm ci
+        with: { node-version: 22,  }
+      # Switch to `npm ci` once package-lock.json is committed (generate it with the first local `npm install`).
+      - run: npm install
       - run: npm run typecheck
       - run: npm run lint
       - run: npm test
