@@ -10,8 +10,8 @@ This code was written without being able to install dependencies, so it has **no
 
 | Area | Where |
 | --- | --- |
-| Schema, RLS, storage, publish/restore functions | `supabase/migrations/0001..0006` (all applied to the Supabase project) |
-| Catalogue seed (14 core services, 16 workstreams, 6 engagement models, 27 industries, 3 markets) | `src/content/seed.ts`, `scripts/seed.ts` (not yet run) |
+| Schema, RLS, storage, publish/restore functions | `supabase/migrations/0001..0010` (all applied to the Supabase project), access test in `supabase/tests/` |
+| Catalogue seed (14 core services, 16 workstreams, 6 engagement models, 27 industries, 3 markets) | `src/content/seed.ts`, `scripts/seed.ts`. Loaded into the development Supabase project as drafts. |
 | Public site: home, services, pricing, industries, markets, who-we-help, quote form, careers (list, role, apply), resources hub, articles/case stories/samples, FAQs, editable static pages, 404, sitemap, robots | `src/app/(site)` |
 | Enquiry and application APIs: validation, honeypot, optional Turnstile, idempotent retries, private CV upload, server-side open/closed check | `src/app/api` |
 | Email queue worker with retry/backoff, orphan cleanup | `src/app/api/cron`, `vercel.json` |
@@ -22,7 +22,7 @@ This code was written without being able to install dependencies, so it has **no
 ## Still not done
 
 - Everything is unrun: no install, build, type-check or browser test has happened, because package installs were blocked. Expect fixes on the first build.
-- Seed not loaded, no staff user created, no content published. The public site therefore shows reviewed defaults and "Custom quote" everywhere.
+- No staff user created and no content published; the catalogue exists only as drafts. The public site therefore shows reviewed defaults and "Custom quote" everywhere.
 - Navigation menu structure is generated from the catalogue, not editable in the admin. Redirect management is not built.
 - Page layout is a fixed set of blocks (headings, text, lists, notes, buttons); there is no drag-and-drop section builder.
 - Industry and market pages are templated; example deliverables per sector need NEXA-approved content.

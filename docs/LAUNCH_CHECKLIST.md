@@ -8,6 +8,8 @@ Do not connect Vercel to this repository, point the domain, or publish content u
 - [ ] `npm install`, then `npm run typecheck`, `npm run lint`, `npm test`, `npm run build` all pass.
 - [ ] Migrations applied in order on preview, then production. `npm run seed` loaded as draft.
 - [ ] First super admin created; MFA enrolled.
+- [ ] Supabase Auth: turn OFF "Allow new users to sign up" (staff are invited only), set Site URL and redirect URLs to the production domain, enable leaked-password protection.
+- [ ] Run `supabase/tests/rls_acceptance.sql` on staging; every line matches its expectation.
 - [ ] Email provider, sending domain (SPF/DKIM) and `CRON_SECRET` configured; Turnstile keys set.
 
 ## Content
@@ -39,3 +41,7 @@ Do not connect Vercel to this repository, point the domain, or publish content u
 
 ## Recurring costs to itemise for NEXA
 Supabase, Vercel, email provider, domain, monitoring, Turnstile (free tier available), any image licences. Owners for alerts, backups and support after launch: TO AGREE.
+
+## Access test record
+
+`supabase/tests/rls_acceptance.sql` was run against the development Supabase project on 2026-12-11. It found that the API roles had no table privileges (fixed in migration 0010) and, after the fix, every expectation held: anonymous visitors cannot read drafts, leads, applications, notifications, audit log or internal columns; market managers see only their market; recruiters see only their assigned vacancies; content managers cannot publish; deactivated staff see nothing; directors can publish. Re-run before launch on the production-equivalent project.
