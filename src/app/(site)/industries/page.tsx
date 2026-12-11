@@ -1,0 +1,24 @@
+import Link from 'next/link';
+import type { Metadata } from 'next';
+import { seed } from '@/lib/data';
+
+export const metadata: Metadata = { title: 'Industries', description: 'Finance workflows NEXA supports across sectors.' };
+
+export default function Industries() {
+  return (
+    <div className="container-x py-14">
+      <h1 className="text-4xl">Industries</h1>
+      <p className="mt-3 max-w-2xl text-ink-soft">Each sector page starts from the finance work involved. A sector is presented as a capability once NEXA confirms delivery scope.</p>
+      {Object.entries(seed.industryGroups).map(([g, title]) => (
+        <section key={g} className="mt-10">
+          <h2 className="text-2xl">{title}</h2>
+          <ul className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {seed.industries.filter((i) => i.group === g).map((i) => (
+              <li key={i.slug} className="card"><h3 className="text-lg"><Link href={`/industries/${i.slug}`}>{i.name}</Link></h3><p className="mt-2 text-sm text-ink-soft">{i.work}</p></li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  );
+}

@@ -1,0 +1,35 @@
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import type { Metadata } from 'next';
+import { seed } from '@/lib/data';
+import { quoteHref } from '@/lib/site';
+
+export const generateStaticParams = () => seed.markets.map((m) => ({ market: m.path }));
+const find = (p: string) => seed.markets.find((m) => m.path === p);
+
+export async function generateMetadata({ params }: { params: Promise<{ market: string }> }): Promise<Metadata> {
+  const m = find((await params).market);
+  return m ? { title: `Outsourced accounting for ${m.name}`, description: m.example } : {};
+}
+
+export default async function MarketPage({ params }: { params: Promise<{ market: string }> }) {
+  const m = find((await params).market);
+  if (!m) notFound();
+  return (
+    <div className="container-x max-w-4xl py-14">
+      <h1 className="text-4xl">NEXA for {m.name}</h1>
+      <p className="mt-4 text-lg text-ink-soft">{m.example}</p>
+      <section className="card mt-8">
+        <h2 className="text-2xl">Your relationship team</h2>
+        <p className="mt-2 text-ink-soft">A market relationship lead owns onboarding, scope changes, check-ins and escalations, and coordinates the delivery specialists. Team names and photographs appear here once NEXA approves them.</p>
+      </section>
+      <section className="mt-8 grid gap-4 md:grid-cols-2">
+        <div className="card"><h3 className="text-lg">Terminology</h3><p className="mt-2 text-sm text-ink-soft">{m.terminology}</p></div>
+        <div className="card"><h3 className="text-lg">Collaboration hours</h3><p className="mt-2 text-sm text-ink-soft">{m.hours ?? 'To be confirmed by NEXA'} (shown in {m.timezone} time)</p></div>
+        <div className="card"><h3 className="text-lg">Your responsibilities</h3><p className="mt-2 text-sm text-ink-soft">You or your local adviser review tax and regulatory schedules and keep final approval for payments and statutory sign-off.</p></div>
+        <div className="card"><h3 className="text-lg">Escalation</h3><p className="mt-2 text-sm text-ink-soft">Urgent queries and overdue items go to your relationship lead, who tracks them with the delivery team.</p></div>
+      </section>
+      <Link href={quoteHref({ market: m.slug })} className="btn-gold mt-8">Request a quote for {m.name}</Link>
+    </div>
+  );
+}

@@ -1,0 +1,31 @@
+import Link from 'next/link';
+import type { Metadata } from 'next';
+import { getServices, seed } from '@/lib/data';
+
+export const revalidate = 300;
+export const metadata: Metadata = { title: 'Outsourcing services', description: 'Core outsourced accounting services and specialist finance workstreams from NEXA.' };
+
+export default async function Services() {
+  const all = await getServices();
+  const pages = new Map<string, typeof all>();
+  all.filter((s) => s.kind === 'workstream').forEach((s) => pages.set(s.page, [...(pages.get(s.page) ?? []), s]));
+  return (
+    <div className="container-x py-14">
+      <h1 className="text-4xl">Outsourcing services</h1>
+      <p className="mt-3 max-w-2xl text-ink-soft">{seed.AUDIT_EXCLUSION}</p>
+      <h2 className="mt-12 text-2xl">Core services</h2>
+      <ul className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {all.filter((s) => s.kind === 'core').map((s) => (
+          <li key={s.slug} className="card"><h3 className="text-lg"><Link href={`/services/${s.slug}`}>{s.name}</Link></h3><p className="mt-2 text-sm text-ink-soft">{s.summary}</p></li>
+        ))}
+      </ul>
+      <h2 className="mt-12 text-2xl">Specialist workstreams</h2>
+      <ul className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {[...pages].map(([slug, list]) => (
+          <li key={slug} className="card"><h3 className="text-lg"><Link href={`/services/${slug}`}>{seed.workstreamPages[slug] ?? slug}</Link></h3>
+            <p className="mt-2 text-sm text-ink-soft">{list.map((s) => s.name).join(' · ')}</p></li>
+        ))}
+      </ul>
+    </div>
+  );
+}

@@ -1,0 +1,51 @@
+import Link from 'next/link';
+import type { Metadata } from 'next';
+import { getServices, getRates, formatPrice, seed } from '@/lib/data';
+import { quoteHref } from '@/lib/site';
+
+export const revalidate = 300;
+export const metadata: Metadata = { title: 'Pricing', description: 'Engagement models and the pricing basis for every NEXA service.' };
+
+export default async function Pricing() {
+  const [services, rates] = await Promise.all([getServices(), getRates()]);
+  const priceOf = (slug: string) => {
+    const r = rates.filter((x) => x.service_slug === slug);
+    return r.length ? r.map(formatPrice).join('; ') : 'Custom quote';
+  };
+  return (
+    <div className="container-x py-14">
+      <h1 className="text-4xl">Pricing</h1>
+      <p className="mt-3 max-w-2xl text-ink-soft">Amounts shown are in the currency stated beside each price. Taxes and third-party fees are noted on each rate. Where scope needs discovery, we quote after reviewing your records.</p>
+
+      <h2 id="models" className="mt-12 text-2xl">Engagement models</h2>
+      <div className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {seed.engagementModels.map((m) => (
+          <div key={m.slug} className="card">
+            <h3 className="text-lg">{m.name}</h3>
+            <p className="mt-2 text-sm text-ink-soft">{m.buys}</p>
+            <p className="mt-3 text-sm"><span className="font-semibold text-navy">Pricing: </span>{m.price}</p>
+            <Link href={quoteHref({ plan: m.slug })} className="btn-outline mt-4">Get a quote</Link>
+          </div>
+        ))}
+      </div>
+
+      <h2 className="mt-14 text-2xl">Service price list</h2>
+      <div className="mt-4 overflow-x-auto rounded-card bg-white shadow-card">
+        <table className="w-full min-w-[40rem] text-left text-sm">
+          <caption className="sr-only">Service pricing basis and published prices</caption>
+          <thead className="bg-navy text-white"><tr><th scope="col" className="p-3">Service</th><th scope="col" className="p-3">Pricing basis</th><th scope="col" className="p-3">Price</th><th scope="col" className="p-3"><span className="sr-only">Action</span></th></tr></thead>
+          <tbody className="divide-y divide-warm-300">
+            {services.map((s) => (
+              <tr key={s.slug}>
+                <th scope="row" className="p-3 font-medium"><Link href={`/services/${s.page}${s.kind === 'workstream' ? '#' + s.slug : ''}`}>{s.name}</Link></th>
+                <td className="p-3 text-ink-soft">{s.pricingBasis}</td>
+                <td className="p-3">{priceOf(s.slug)}</td>
+                <td className="p-3"><Link className="underline" href={quoteHref({ service: s.slug })}>Quote</Link></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
