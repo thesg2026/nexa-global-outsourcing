@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import { images } from '@/content/images';
+import Picture from '@/components/Picture';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { getServices, getRatesFor, formatPrice, seed } from '@/lib/data';
@@ -32,6 +34,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
   return (
     <div className="container-x py-14">
+      {images.services[slug] && <div className="mb-8"><Picture img={images.services[slug]} priority sizes="(min-width: 1024px) 1024px, 100vw" /></div>}
       <h1 className="text-4xl">{title}</h1>
       <div className="mt-8 space-y-8">
         {await Promise.all(items.map(async (s) => {

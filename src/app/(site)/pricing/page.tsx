@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import { images } from '@/content/images';
+import Picture from '@/components/Picture';
 import Reveal from '@/components/Reveal';
 import { iconFor, IconTile } from '@/components/icons';
 import type { Metadata } from 'next';
@@ -23,7 +25,7 @@ export default async function Pricing() {
       <div className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {seed.engagementModels.map((m) => (
           <Reveal key={m.slug} className="card lift group">
-            <IconTile icon={iconFor.model(m.slug)} />
+            {images.models[m.slug] ? <Picture img={images.models[m.slug]} className="mb-3 !shadow-none" sizes="(min-width: 1024px) 33vw, 100vw" /> : <IconTile icon={iconFor.model(m.slug)} />}
             <h3 className="mt-3 text-lg">{m.name}</h3>
             <p className="mt-2 text-sm text-ink-soft">{m.buys}</p>
             <p className="mt-3 text-sm"><span className="font-semibold text-navy">Pricing: </span>{m.price}</p>

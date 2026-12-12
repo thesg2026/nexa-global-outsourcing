@@ -22,7 +22,7 @@ export default async function StaticPage({ params }: { params: Promise<{ page: s
   if (!p) { await applyRedirect(slug); notFound(); }
   return (
     <div className="container-x max-w-3xl py-14">
-      {slug === 'about' && <div className="mb-8"><Picture img={images.about} priority sizes="(min-width: 768px) 768px, 100vw" /></div>}
+      {(slug === 'about' || slug === 'contact') && <div className="mb-8"><Picture img={slug === 'about' ? images.about : images.contact} priority sizes="(min-width: 768px) 768px, 100vw" /></div>}
       <h1 className="mb-6 text-4xl">{p.title}</h1>
       <Blocks blocks={p.blocks} />
     </div>
