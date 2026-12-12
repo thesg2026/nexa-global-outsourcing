@@ -1,4 +1,4 @@
-import { Steps, FeatureGrid, FaqList, CtaBand, ServiceCards, TwoLists } from '@/components/sections';
+import { Steps, FeatureGrid, FaqList, CtaBand, ServiceCards, TwoLists, SoftwareSection } from '@/components/sections';
 import { deliverySteps, clientProvides, nexaProvides, audienceBenefits } from '@/content/details';
 import PageHero from '@/components/PageHero';
 import { Calculator, Building2 } from 'lucide-react';
@@ -29,6 +29,7 @@ export default async function Audience({ params }: { params: Promise<{ audience:
       <Steps title="How an engagement runs" items={deliverySteps} />
       <ServiceCards title="Services we are most often asked for" slugs={['monthly-bookkeeping', 'accounts-payable', 'accounts-receivable', 'month-end-year-end']} all={all} />
       <TwoLists left={{ title: 'What you provide', items: clientProvides }} right={{ title: 'What NEXA provides', items: nexaProvides }} />
+      <SoftwareSection grouped={false} />
       <FaqList items={[...audienceBenefits[audience].faqs, ...seed.coreFaqs.slice(0, 2)]} />
       <CtaBand title={c.title === 'For accounting firms' ? 'Talk to us about white-label support' : 'Get a scoped outsourcing quote'} href={c.cta} label={c.cta_label} secondary={{ href: '/pricing#models', label: 'Compare engagement models' }} />
     </div>

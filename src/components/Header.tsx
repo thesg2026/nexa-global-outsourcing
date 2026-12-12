@@ -62,9 +62,8 @@ export default function Header({ groups, cta = 'Request a Quote' }: { groups: Gr
     {open && <div aria-hidden className="pointer-events-none fixed inset-0 z-30 bg-navy/25 backdrop-blur-[1px]" />}
     <header ref={ref} className={`sticky top-0 z-40 border-b bg-warm/95 backdrop-blur transition-shadow ${scrolled ? 'border-warm-300 shadow-card' : 'border-transparent'}`}>
       <div className="container-x flex h-16 items-center justify-between gap-4">
-        <Link href="/" className="group flex items-center gap-2" aria-label="NEXA home">
-          <span aria-hidden className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-navy font-serif text-lg font-semibold text-gold transition-transform group-hover:rotate-[-6deg]">N</span>
-          <span className="font-serif text-2xl font-semibold tracking-wide text-navy">NEXA</span>
+        <Link href="/" className="group flex items-center" aria-label="NEXA Advisory and Consulting, home">
+          <Image src="/images/nexa-logos/Banner.png" alt="NEXA Advisory and Consulting" width={3780} height={849} priority sizes="160px" className="h-9 w-auto transition-transform group-hover:scale-[1.02] sm:h-10" />
         </Link>
 
         <nav aria-label="Primary" className="hidden items-center gap-0.5 lg:flex">

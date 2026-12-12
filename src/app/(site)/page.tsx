@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowRight, Factory, Globe, Layers, Building2, Calculator, ClipboardCheck, KeyRound, Search, ShieldCheck, Workflow, MapPin } from 'lucide-react';
 import { getServices, seed } from '@/lib/data';
 import { SITE, quoteHref } from '@/lib/site';
@@ -8,8 +9,8 @@ import { iconFor, IconTile } from '@/components/icons';
 import Reveal from '@/components/Reveal';
 import { proof } from '@/content/proof';
 import { BadgeCheck } from 'lucide-react';
-import { FeatureGrid, ProblemSolver, Split, ProofSection } from '@/components/sections';
-import { whyNexa, problems } from '@/content/details';
+import { FeatureGrid, ProblemSolver, Split, ProofSection, SoftwareSection } from '@/components/sections';
+import { whyNexa, problems, faqGroups } from '@/content/details';
 import IndustryExplorer from '@/components/IndustryExplorer';
 import HeroSlideshow from '@/components/HeroSlideshow';
 import TeamGallery from '@/components/TeamGallery';
@@ -143,13 +144,14 @@ export default async function Home() {
         <Reveal><h2 className="text-3xl">Markets</h2></Reveal>
         <div className="mt-6 grid gap-4 md:grid-cols-3">
           {seed.markets.map((m, n) => (
-            <Reveal key={m.slug} delay={n * 100} className={`card lift group ${n === 0 ? 'ring-2 ring-gold' : ''}`}>
-              <div className="flex items-center gap-3"><IconTile icon={MapPin} /><h3 className="text-xl">{m.name}</h3></div>
+            <Reveal key={m.slug} delay={n * 100} className={`card lift group overflow-hidden !p-0 ${n === 0 ? 'ring-2 ring-gold' : ''}`}>
+              {(() => { const im = images.markets[m.slug as 'au' | 'uk' | 'us']; return im ? <Image src={im.src} alt="" width={im.width} height={im.height} sizes="(min-width: 768px) 33vw, 100vw" className="aspect-[16/9] w-full object-cover transition-transform duration-500 group-hover:scale-105" /> : null; })()}
+              <div className="p-6"><div className="flex items-center gap-3"><IconTile icon={MapPin} /><h3 className="text-xl">{m.name}</h3></div>
               <p className="mt-3 text-sm text-ink-soft">{m.example}</p>
               <div className="mt-4 flex gap-4 text-sm font-semibold">
                 <Link className="underline" href={`/markets/${m.path}`}>Market page</Link>
                 <Link className="underline" href={quoteHref({ market: m.slug })}>Get a quote</Link>
-              </div>
+              </div></div>
             </Reveal>
           ))}
         </div>
@@ -163,14 +165,16 @@ export default async function Home() {
         </Reveal>
       </section>
 
+      <div className="container-x"><SoftwareSection /></div>
+
       <section className="container-x mt-12 md:mt-14 max-w-3xl">
         <Reveal><h2 className="text-3xl">Common questions</h2></Reveal>
         <div className="mt-6 divide-y divide-warm-300">
-          {seed.coreFaqs.map((f) => (
+          {[...seed.coreFaqs, ...faqGroups[0].items.slice(0, 3), ...faqGroups[3].items.slice(0, 2)].map((f) => (
             <details key={f.q} className="group py-4"><summary className="min-h-11 cursor-pointer font-medium text-navy">{f.q}</summary><p className="mt-2 text-ink-soft">{f.a}</p></details>
           ))}
         </div>
-        <Link href={quoteHref()} className="btn-gold mt-8">Request a Quote</Link>
+        <div className="mt-8 flex flex-wrap gap-3"><Link href="/resources/faqs" className="btn-outline">See all FAQs</Link><Link href={quoteHref()} className="btn-gold">Request a Quote</Link></div>
       </section>
     </>
   );

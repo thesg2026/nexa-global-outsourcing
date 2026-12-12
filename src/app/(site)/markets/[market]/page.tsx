@@ -1,4 +1,4 @@
-import { Steps, FeatureGrid, FaqList, ServiceCards } from '@/components/sections';
+import { Steps, FeatureGrid, FaqList, ServiceCards, PhotoGrid, SoftwareSection } from '@/components/sections';
 import { marketSteps, marketServices, controls } from '@/content/details';
 import PageHero from '@/components/PageHero';
 import { MapPin } from 'lucide-react';
@@ -7,7 +7,7 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { seed, getMarketProfile, getServices } from '@/lib/data';
 import { quoteHref } from '@/lib/site';
-import { images } from '@/content/images';
+import { images, marketGallery } from '@/content/images';
 
 export const revalidate = 300;
 export const generateStaticParams = () => seed.markets.map((m) => ({ market: m.path }));
@@ -40,9 +40,11 @@ export default async function MarketPage({ params }: { params: Promise<{ market:
         <div className="card"><h3 className="text-lg">Escalation</h3><p className="mt-2 text-sm text-ink-soft">Urgent queries and overdue items go to your relationship lead, who tracks them with the delivery team.</p></div>
       </section>
       <Link href={quoteHref({ market: m.slug })} className="btn-gold mt-8">Request a quote for {m.name}</Link>
+      <PhotoGrid title={`Working with clients across ${m.name}`} photos={marketGallery[m.slug as 'au' | 'uk' | 'us'] ?? []} />
       <Steps title={`Getting started in ${m.name}`} items={marketSteps(m.name)} />
       <ServiceCards title={`Services commonly requested in ${m.name}`} slugs={marketServices} all={all} />
       <FeatureGrid title="Quality and approvals" items={controls} cols={4} />
+      <SoftwareSection grouped={false} title="Software we work in" />
       <FaqList items={seed.coreFaqs} />
     </div>
     </>

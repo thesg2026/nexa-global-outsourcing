@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowRight, ArrowUp, Mail, MapPin, Phone, MessageCircle, ShieldCheck, Linkedin, Facebook, Instagram, Twitter, Briefcase } from 'lucide-react';
 import Header from './Header';
 import SubscribeForm from './SubscribeForm';
@@ -83,9 +84,8 @@ export default async function SiteShell({ children }: { children: React.ReactNod
       <footer className="bg-navy text-warm">
         <div className="container-x grid gap-10 py-9 md:py-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
-            <Link href="/" className="flex items-center gap-2" aria-label="NEXA home">
-              <span aria-hidden className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-gold font-serif text-lg font-semibold text-navy">N</span>
-              <span className="font-serif text-2xl text-white">NEXA</span>
+            <Link href="/" className="inline-block" aria-label="NEXA Advisory and Consulting, home">
+              <Image src="/images/nexa-logos/Banner_White.png" alt="NEXA Advisory and Consulting" width={3780} height={849} sizes="200px" className="h-11 w-auto" />
             </Link>
             <p className="mt-3 max-w-xs text-sm text-warm-300">Outsourced accounting and finance, delivered from Nepal for businesses and accounting firms in Australia, the UK and the US.</p>
             <ul className="mt-5 space-y-2 text-sm text-warm-300">

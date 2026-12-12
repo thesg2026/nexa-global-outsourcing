@@ -1,4 +1,4 @@
-import { ProblemSolver, Steps, FeatureGrid, FaqList, CtaBand } from '@/components/sections';
+import { ProblemSolver, Steps, FeatureGrid, FaqList, CtaBand, SoftwareSection } from '@/components/sections';
 import { problems, deliverySteps, controls } from '@/content/details';
 import Link from 'next/link';
 import PageHero from '@/components/PageHero';
@@ -35,6 +35,7 @@ export default async function Services() {
       <ProblemSolver title="Find the right service for the problem" items={problems} />
       <Steps title="How every engagement runs" items={deliverySteps} />
       <FeatureGrid title="Quality and approvals" items={controls} cols={4} />
+      <SoftwareSection />
       <FaqList items={seed.coreFaqs} />
       <CtaBand title="Not sure which services you need?" text="Describe your situation and we will recommend a scope." href="/request-a-quote" label="Request a quote" />
     </div>

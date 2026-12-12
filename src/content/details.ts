@@ -119,3 +119,47 @@ export const problems: Problem[] = [
   { icon: FileSearch, problem: 'An audit or due diligence is coming', answer: 'Audit-readiness schedules and transaction support. NEXA does not perform the audit itself.', href: '/services/audit-and-transaction-support' },
   { icon: Workflow, problem: 'Our finance tools do not talk to each other', answer: 'Accounting systems set-up, automation and dashboards that remove manual re-keying.', href: '/services/systems-data-and-impact' },
 ];
+
+// Grouped FAQs for the FAQ page. Answers describe process and scope only; confirm each with NEXA before launch.
+export const faqGroups: { title: string; items: { q: string; a: string }[] }[] = [
+  { title: 'Getting started', items: [
+    { q: 'How do we get started?', a: 'Send a quote request with your market, software and the services you need. We reply with next steps, or a short discovery call if the scope needs one, then agree a scope and begin onboarding.' },
+    { q: 'How long does onboarding take?', a: 'It depends on your software, the state of your records and the services in scope. Your relationship lead confirms a timeline in your scope before work starts.' },
+    { q: 'Can we start with one service and add more later?', a: 'Yes. Additional services join your existing engagement and relationship team without restarting onboarding.' },
+    { q: 'What do you need from us at the start?', a: 'Access to your accounting software and supporting platforms, records for the period, a contact for queries, and agreement on who approves what.' },
+    { q: 'Do you offer a pilot or trial period?', a: 'You can start with a small scope, such as one service or one entity, and expand once you are comfortable. Ask for this in your enquiry.' },
+  ] },
+  { title: 'Services and scope', items: [
+    { q: 'What services do you provide?', a: 'Core services include bookkeeping, reconciliations, accounts payable and receivable, payroll support, month-end and year-end support, financial reporting, and budgeting and cash flow, plus specialist workstreams such as multi-entity accounting and board reporting.' },
+    { q: 'Can you clean up and catch up our books?', a: 'Yes. Catch-up and cleanup is available as a project, after which monthly bookkeeping keeps the records current.' },
+    { q: 'Can you support more than one entity or currency?', a: 'Yes. Multi-entity and multi-currency accounting is a specialist workstream. Tell us the structure in your enquiry.' },
+    { q: 'Do you provide tax advice or file tax returns?', a: 'NEXA provides tax workpaper support: preparing schedules and records for your tax adviser. Advice and filing remain with your registered tax professional.' },
+    { q: 'Do you provide CFO-level support?', a: 'Fractional controller and CFO support is available for management reporting, budgets, cash-flow views and finance leadership.' },
+  ] },
+  { title: 'Software and systems', items: [
+    { q: 'What software do you work in?', a: 'We work in tools including Xero, MYOB, QuickBooks Online, Sage, NetSuite, Dext, Hubdoc, BILL, ApprovalMax, Expensify, Employment Hero, Gusto, ADP, Deel, Microsoft Excel, Power BI, Fathom and Spotlight Reporting. Tell us what you use and we will confirm support.' },
+    { q: 'Do we have to change our accounting software?', a: 'No. We work inside your existing tools. If a migration or better set-up would help, we can propose it as a project.' },
+    { q: 'Who owns the accounts and data?', a: 'You do. Work happens inside your own platforms under the access you grant.' },
+  ] },
+  { title: 'Pricing and contracts', items: [
+    { q: 'How is pricing set?', a: 'Monthly packages are priced by agreed limits such as entities, bank accounts and transaction volumes. Dedicated capacity is priced by role and hours. Projects are quoted for the agreed scope.' },
+    { q: 'Why do some services show a custom quote?', a: 'A price is shown only after NEXA has published and approved the rate. Where scope depends on your records, we quote after reviewing them.' },
+    { q: 'What currency are quotes in?', a: 'Each quote states its currency, taxes and any third-party fees.' },
+    { q: 'Can scope change during the engagement?', a: 'Yes. Scope changes go through your relationship lead and are confirmed before they affect your quote.' },
+  ] },
+  { title: 'Working together', items: [
+    { q: 'Who will we deal with day to day?', a: 'Your market relationship lead is your point of contact for onboarding, scope changes, check-ins and escalations. Delivery specialists produce the work.' },
+    { q: 'How is quality checked?', a: 'Work is produced by specialists and checked by a reviewer against agreed checklists before it is handed to you, with a documented handoff each cycle.' },
+    { q: 'How do you handle time zones?', a: 'We agree collaboration hours with you at onboarding, in your time zone, and record them in your scope.' },
+    { q: 'Who approves payments?', a: 'You do. Clients keep final approval for payments and statutory sign-off.' },
+  ] },
+  { title: 'White-label for accounting firms', items: [
+    { q: 'Can you work under our firm’s brand?', a: 'Yes. White-label delivery follows your firm’s procedures, with a documented handoff for your review.' },
+    { q: 'Will you contact our clients directly?', a: 'Only if your firm wants that. By default your firm remains the point of contact.' },
+    { q: 'Can you provide dedicated capacity?', a: 'Yes. A named person or team can be assigned with agreed hours, role, oversight and backup coverage.' },
+  ] },
+  { title: 'Compliance and limits', items: [
+    { q: 'Do you perform statutory audits?', a: 'No. NEXA does not provide statutory audit services. We support audit readiness by preparing schedules and coordinating queries for your external auditor.' },
+    { q: 'Are you a registered tax agent or licensed auditor?', a: 'NEXA provides outsourced accounting and finance operations. Registered advice, filing and audit sign-off remain with the appropriate licensed professional.' },
+  ] },
+];

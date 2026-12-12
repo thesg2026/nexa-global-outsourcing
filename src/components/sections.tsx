@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, CheckCircle2, MapPin } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import Reveal from '@/components/Reveal';
 import { IconTile } from '@/components/icons';
@@ -183,6 +183,53 @@ export function Split({ title, children, img, flip = false }: { title: string; c
     <section className="mt-10 md:mt-12 grid items-center gap-8 lg:grid-cols-2" aria-label={title}>
       <Reveal className={flip ? 'lg:order-2' : ''}><h2 className="text-3xl">{title}</h2><span aria-hidden className="mt-3 block h-1 w-12 rounded bg-gold" /><div className="mt-4 space-y-3 text-ink-soft">{children}</div></Reveal>
       {img && <Reveal delay={100}><Image src={img.src} alt="" width={img.width} height={img.height} sizes="(min-width: 1024px) 50vw, 100vw" className="h-auto w-full rounded-card object-cover shadow-card" /></Reveal>}
+    </section>
+  );
+}
+
+import { softwares, softwareGroups } from '@/content/softwares';
+
+/** Software logos grouped by purpose. Logos are third-party trademarks, so the disclaimer is part of the component. */
+export function SoftwareSection({ title = 'Software we work in', intro = 'We work inside the tools you already use, so you keep your accounts, your data and your history.', grouped = true }: { title?: string; intro?: string; grouped?: boolean }) {
+  const tile = (s: (typeof softwares)[number], n: number) => (
+    <Reveal as="li" key={s.name} delay={(n % 6) * 40} className="group flex flex-col items-center gap-2 rounded-card border border-warm-300 bg-white p-4 text-center transition-all hover:-translate-y-0.5 hover:border-gold hover:shadow-card">
+      <Image src={`/images/softwares/${s.file}`} alt="" width={64} height={64} className="h-14 w-14 object-contain" />
+      <span className="text-xs font-medium text-navy">{s.name}</span>
+    </Reveal>
+  );
+  return (
+    <section className="mt-10 md:mt-12" aria-label={title}>
+      <SectionHead title={title} intro={intro} />
+      {grouped ? (
+        <div className="mt-6 space-y-6">
+          {Object.entries(softwareGroups).map(([g, label]) => (
+            <div key={g}>
+              <h3 className="text-sm font-semibold uppercase tracking-wide text-ink-soft">{label}</h3>
+              <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-6">{softwares.filter((s) => s.group === g).map(tile)}</ul>
+            </div>
+          ))}
+        </div>
+      ) : <ul className="mt-6 grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-9">{softwares.map(tile)}</ul>}
+      <p className="mt-4 text-xs text-ink-soft">Product names and logos are trademarks of their respective owners. NEXA is not affiliated with or endorsed by them. Tell us what you use and we will confirm support in your quote.</p>
+    </section>
+  );
+}
+
+/** A photo grid with captions, for market pages. */
+export function PhotoGrid({ title, intro, photos }: { title: string; intro?: string; photos: { src: string; width: number; height: number; caption: string }[] }) {
+  if (!photos.length) return null;
+  return (
+    <section className="mt-10 md:mt-12" aria-label={title}>
+      <SectionHead title={title} intro={intro} />
+      <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {photos.map((p, n) => (
+          <Reveal as="li" key={p.src} delay={(n % 4) * 80} className="group relative overflow-hidden rounded-card bg-navy shadow-card">
+            <Image src={p.src} alt="" width={p.width} height={p.height} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-navy/80 via-transparent to-transparent" />
+            <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 text-sm font-medium text-white"><MapPin size={14} aria-hidden className="text-gold" />{p.caption}</span>
+          </Reveal>
+        ))}
+      </ul>
     </section>
   );
 }

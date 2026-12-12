@@ -1,5 +1,5 @@
 import { Steps, TwoLists, FeatureGrid, FaqList, CtaBand } from '@/components/sections';
-import { deliverySteps, clientProvides, nexaProvides, controls } from '@/content/details';
+import { faqGroups, deliverySteps, clientProvides, nexaProvides, controls } from '@/content/details';
 import PageHero from '@/components/PageHero';
 import { iconFor } from '@/components/icons';
 import Link from 'next/link';
@@ -67,7 +67,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       <Steps title="How delivery works" items={deliverySteps} />
       <TwoLists left={{ title: 'What you provide', items: clientProvides }} right={{ title: 'What NEXA provides', items: nexaProvides }} />
       <FeatureGrid title="Quality and approvals" items={controls} cols={4} />
-      <FaqList items={seed.coreFaqs} />
+      <FaqList items={[...faqGroups[2].items.slice(0, 2), ...faqGroups[3].items.slice(0, 2), ...seed.coreFaqs]} />
       <CtaBand title="Ready to scope this service?" text="Tell us your software, volumes and market. We will confirm scope and pricing basis in your quote." href={quoteHref({ service: slug })} label="Request a quote" secondary={{ href: '/pricing', label: 'See pricing' }} />
     </div>
     </>

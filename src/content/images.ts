@@ -122,3 +122,28 @@ export const images: {
     { src: '/images/team/team_daylight_collaboration_16x9.jpg', alt: '', width: 1376, height: 768 },
   ],
 };
+
+// City photographs for each market, shown as a gallery on the market pages. Captions are the photo labels.
+export const marketGallery: Record<'au' | 'uk' | 'us', { src: string; width: number; height: number; caption: string }[]> = {
+  au: [
+    { src: '/images/markets/market_au_sydney_daylight_16x9.jpg', width: 1376, height: 768, caption: 'Sydney' },
+    { src: '/images/markets/market_au_melbourne_daylight_16x9.jpg', width: 1376, height: 768, caption: 'Melbourne' },
+    { src: '/images/markets/market_au_brisbane_daylight_16x9.jpg', width: 1376, height: 768, caption: 'Brisbane' },
+    { src: '/images/markets/market_au_perth_daylight_16x9.jpg', width: 1376, height: 768, caption: 'Perth' },
+    { src: '/images/markets/market_australia_sydney_dusk_16x9.jpg', width: 1376, height: 768, caption: 'Sydney at dusk' },
+  ],
+  uk: [
+    { src: '/images/markets/market_uk_london_thames_daylight_16x9.jpg', width: 1376, height: 768, caption: 'London' },
+    { src: '/images/markets/market_uk_manchester_daylight_16x9.jpg', width: 1376, height: 768, caption: 'Manchester' },
+    { src: '/images/markets/market_uk_edinburgh_daylight_16x9.jpg', width: 1376, height: 768, caption: 'Edinburgh' },
+    { src: '/images/markets/market_uk_london_square_mile_16x9.jpg', width: 1376, height: 768, caption: 'The Square Mile, London' },
+    { src: '/images/markets/market_uk_london_dusk_16x9.jpg', width: 1376, height: 768, caption: 'London at dusk' },
+  ],
+  us: [
+    { src: '/images/markets/market_us_new_york_daylight_16x9.jpg', width: 1376, height: 768, caption: 'New York' },
+    { src: '/images/markets/market_us_chicago_daylight_16x9.jpg', width: 1376, height: 768, caption: 'Chicago' },
+    { src: '/images/markets/market_us_austin_daylight_16x9.jpg', width: 1376, height: 768, caption: 'Austin' },
+    { src: '/images/markets/market_us_san_francisco_daylight_16x9.jpg', width: 1376, height: 768, caption: 'San Francisco' },
+    { src: '/images/markets/market_us_new_york_dusk_16x9.jpg', width: 1376, height: 768, caption: 'New York at dusk' },
+  ],
+};

@@ -134,7 +134,7 @@ export const markets: Market[] = [
 export const coreFaqs = [
   { q: 'Do you perform statutory audits?', a: 'No. NEXA does not perform statutory audits. We support audit readiness: preparing schedules and coordinating queries for your external auditor.' },
   { q: 'Who approves payments and statutory sign-off?', a: 'You do. Clients retain final approval for payments and statutory sign-off. NEXA prepares and reviews work and hands it over for approval.' },
-  { q: 'What software do you work in?', a: 'Xero and QuickBooks are named in our service scope. Tell us what you use in the enquiry form and we will confirm support.' },
+  { q: 'What software do you work in?', a: 'We work in tools including Xero, MYOB, QuickBooks Online, Sage, NetSuite, Dext, Hubdoc, BILL and more. See the software list on our site, then tell us what you use in the enquiry form and we will confirm support.' },
   { q: 'Can you work under our firm’s brand?', a: 'Yes, for accounting firms. White-label delivery follows the firm’s procedures, with a documented handoff for review.' },
   { q: 'Can I add services later?', a: 'Yes. Additional services join your existing engagement and relationship team, without restarting onboarding.' },
 ];
