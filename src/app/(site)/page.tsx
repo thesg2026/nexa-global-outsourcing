@@ -7,6 +7,8 @@ import { loadPage } from '@/lib/pages';
 import { images } from '@/content/images';
 import { iconFor, IconTile } from '@/components/icons';
 import Reveal from '@/components/Reveal';
+import { FeatureGrid } from '@/components/sections';
+import { whyNexa } from '@/content/details';
 import HeroSlideshow from '@/components/HeroSlideshow';
 import TeamGallery from '@/components/TeamGallery';
 
@@ -73,6 +75,8 @@ export default async function Home() {
           <div className="mt-5 flex flex-wrap gap-3"><Link className="btn-gold" href="/who-we-help/businesses">See outsourced finance</Link><Link className="btn-outline" href="/pricing#models">Compare models</Link></div>
         </Reveal>
       </section>
+
+      <div className="container-x"><FeatureGrid title="Why NEXA" intro="One accountable team, a review step before handoff, and clear roles for you and for us." items={whyNexa} /></div>
 
       <section className="container-x mt-20">
         <Reveal><h2 className="text-3xl">Core services</h2></Reveal>

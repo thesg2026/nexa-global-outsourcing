@@ -1,9 +1,11 @@
+import { Steps, FeatureGrid, FaqList, ServiceCards } from '@/components/sections';
+import { marketSteps, marketServices, controls } from '@/content/details';
 import PageHero from '@/components/PageHero';
 import { MapPin } from 'lucide-react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { seed, getMarketProfile } from '@/lib/data';
+import { seed, getMarketProfile, getServices } from '@/lib/data';
 import { quoteHref } from '@/lib/site';
 import { images } from '@/content/images';
 
@@ -20,6 +22,7 @@ export default async function MarketPage({ params }: { params: Promise<{ market:
   const m = find((await params).market);
   if (!m) notFound();
   const prof = await getMarketProfile(m.slug);
+  const all = await getServices();
   return (
     <>
       <PageHero title={`NEXA for ${m.name}`} intro={m.example} eyebrow="Market" icon={MapPin} image={images.markets[m.slug as 'au' | 'uk' | 'us']} crumbs={[['Markets', '/markets']]}><Link href={quoteHref({ market: m.slug })} className="btn-gold">Get a quote for {m.name}</Link></PageHero>
@@ -37,6 +40,10 @@ export default async function MarketPage({ params }: { params: Promise<{ market:
         <div className="card"><h3 className="text-lg">Escalation</h3><p className="mt-2 text-sm text-ink-soft">Urgent queries and overdue items go to your relationship lead, who tracks them with the delivery team.</p></div>
       </section>
       <Link href={quoteHref({ market: m.slug })} className="btn-gold mt-8">Request a quote for {m.name}</Link>
+      <Steps title={`Getting started in ${m.name}`} items={marketSteps(m.name)} />
+      <ServiceCards title={`Services commonly requested in ${m.name}`} slugs={marketServices} all={all} />
+      <FeatureGrid title="Quality and approvals" items={controls} cols={4} />
+      <FaqList items={seed.coreFaqs} />
     </div>
     </>
   );

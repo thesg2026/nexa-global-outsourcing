@@ -1,0 +1,106 @@
+import { Search, KeyRound, Workflow, ClipboardCheck, FileSearch, UserCheck, Layers, MessagesSquare, Eye, ShieldCheck, Handshake, Clock, Rocket, Scale, Users, FileText, Globe, Wallet } from 'lucide-react';
+import type { Feature } from '@/components/sections';
+
+// Shared page content. Everything here is a DRAFT for NEXA approval. It describes how the engagement works, using only
+// statements already in the brief (review step, client approval, relationship lead, add-on services). No prices,
+// turnaround times, certifications, security claims, client numbers or testimonials.
+
+export const deliverySteps: Feature[] = [
+  { icon: Search, title: 'Discovery and scope', text: 'We review your records, software and volumes, then agree what is in scope, what is not, and who approves what.' },
+  { icon: KeyRound, title: 'Access and onboarding', text: 'You grant access to your own platforms. Your relationship lead coordinates setup and introduces the delivery team.' },
+  { icon: Workflow, title: 'Production and review', text: 'Specialists produce the work. A reviewer checks it against agreed checklists before it reaches you.' },
+  { icon: ClipboardCheck, title: 'Reporting and handoff', text: 'You receive the reports and a documented handoff for your approval. Scope changes go through your relationship lead.' },
+];
+
+export const clientProvides = [
+  'Access to your accounting software, bank feeds and supporting platforms',
+  'Records and supporting documents for the period',
+  'Answers to queries raised by the delivery team',
+  'Final approval for payments and statutory sign-off',
+];
+export const nexaProvides = [
+  'A named market relationship lead for onboarding, check-ins and escalations',
+  'Delivery specialists for the agreed scope',
+  'A review step before work is handed over',
+  'A documented handoff and reporting on the agreed cadence',
+];
+
+export const controls: Feature[] = [
+  { icon: Eye, title: 'Reviewed before handoff', text: 'Work is checked by a reviewer against agreed checklists before it reaches you.' },
+  { icon: UserCheck, title: 'You keep approval', text: 'Clients retain final approval for payments and statutory sign-off. NEXA prepares and reviews.' },
+  { icon: FileSearch, title: 'Documented handoff', text: 'Each cycle ends with a written handoff so your accountant or adviser can pick up where we stop.' },
+  { icon: MessagesSquare, title: 'One point of contact', text: 'Your relationship lead tracks queries, overdue items and escalations with the delivery team.' },
+];
+
+export const whyNexa: Feature[] = [
+  { icon: Layers, title: 'One accountable team', text: 'Bookkeeping, payables, receivables, close and reporting sit inside one engagement with one relationship lead.' },
+  { icon: Eye, title: 'A review step built in', text: 'Delivery specialists produce the work and reviewers check it before handoff.' },
+  { icon: Handshake, title: 'Works with your firm', text: 'Accounting firms can use NEXA as a white-label delivery partner that follows the firm’s own procedures.' },
+  { icon: Rocket, title: 'Add services as you grow', text: 'New services join your existing engagement without restarting onboarding.' },
+  { icon: Globe, title: 'Built for three markets', text: 'Relationship teams for Australia, the United Kingdom and the United States, using each market’s terminology.' },
+  { icon: Scale, title: 'Clear about the limits', text: 'NEXA does not provide statutory audit services. Audit readiness work is preparation and coordination support.' },
+];
+
+export const afterEnquiry: Feature[] = [
+  { icon: MessagesSquare, title: 'We read your enquiry', text: 'A member of the team reviews what you sent and the services and market you selected.' },
+  { icon: Clock, title: 'We get back to you', text: 'You hear from us with next steps, or a short discovery call if the scope needs one.' },
+  { icon: FileText, title: 'You receive a scoped quote', text: 'The quote sets out scope, approvals and pricing basis so there are no surprises.' },
+];
+
+/** Services most often combined for each industry group (slugs from seed.services). */
+export const groupServices: Record<string, string[]> = {
+  'firms-and-business': ['monthly-bookkeeping', 'month-end-year-end', 'financial-reporting', 'tax-workpaper-support'],
+  'trade-and-production': ['accounts-payable', 'accounts-receivable', 'inventory-cost-accounting', 'reconciliations'],
+  'projects-and-services': ['project-accounting-job-costing', 'billing-revenue-operations', 'accounts-receivable', 'financial-reporting'],
+  'technology-and-health': ['monthly-bookkeeping', 'billing-revenue-operations', 'financial-reporting', 'budgeting-cash-flow'],
+  'property-and-community': ['monthly-bookkeeping', 'reconciliations', 'grant-fund-impact-reporting', 'financial-reporting'],
+  'specialist-sectors': ['monthly-bookkeeping', 'multi-entity-accounting', 'month-end-year-end', 'finance-controls-documentation'],
+};
+
+export const audienceBenefits = {
+  'accounting-firms': {
+    benefits: [
+      { icon: Users, title: 'Overflow and seasonal capacity', text: 'Bring in trained capacity for backlogs and peak periods without hiring.' },
+      { icon: Handshake, title: 'Your procedures, your brand', text: 'Work is produced under your firm’s procedures and handed back for your review.' },
+      { icon: Wallet, title: 'Dedicated capacity', text: 'An assigned team member or team with agreed hours, role, oversight and backup coverage.' },
+      { icon: ShieldCheck, title: 'You stay the adviser', text: 'Your firm reviews and signs off. NEXA prepares and documents.' },
+    ] as Feature[],
+    faqs: [
+      { q: 'Will our clients know NEXA is involved?', a: 'That is for your firm to decide. White-label delivery follows your procedures and brand, with a documented handoff for your review.' },
+      { q: 'Can we start with a small pilot?', a: 'Yes. Tell us the volume and software in the enquiry form and we will propose a scope to start with.' },
+      { q: 'Who reviews the work?', a: 'NEXA reviewers check work against agreed checklists first, then it goes to your firm for review and approval.' },
+    ],
+  },
+  businesses: {
+    benefits: [
+      { icon: Layers, title: 'One team for finance operations', text: 'Bookkeeping, AP/AR, payroll support, close and reporting under one accountable team.' },
+      { icon: MessagesSquare, title: 'A relationship lead', text: 'One contact for onboarding, check-ins, scope changes and escalations.' },
+      { icon: Rocket, title: 'Grow the scope gradually', text: 'Start with bookkeeping and add reporting, budgeting or CFO support later.' },
+      { icon: Eye, title: 'Visibility', text: 'Scheduled reports and a documented handoff each cycle keep you informed.' },
+    ] as Feature[],
+    faqs: [
+      { q: 'Do we need to change our accounting software?', a: 'Not necessarily. Tell us what you use in the enquiry form and we will confirm support. Migrations are available as a project.' },
+      { q: 'What do you need from us?', a: 'Access to your platforms, records for the period, answers to queries, and your approval for payments and statutory sign-off.' },
+      { q: 'Can we get a fixed monthly price?', a: 'Monthly packages are quoted by entities, accounts and transaction limits. We confirm the basis in your quote.' },
+    ],
+  },
+} as const;
+
+export const pricingHow: Feature[] = [
+  { icon: Layers, title: 'Monthly packages', text: 'Recurring work such as bookkeeping and close is priced as a monthly package with agreed limits.' },
+  { icon: Users, title: 'Dedicated capacity', text: 'A named person or team priced by role and agreed hours, with review time stated clearly.' },
+  { icon: Rocket, title: 'One-off projects', text: 'Catch-up, cleanup, migration or setup work is quoted for the agreed scope.' },
+  { icon: ShieldCheck, title: 'No surprises', text: 'Each quote states scope, approvals, pricing basis, currency, taxes and any third-party fees.' },
+];
+export const pricingFaqs = [
+  { q: 'Why are some services shown as "Custom quote"?', a: 'A price is only shown once NEXA has published and approved the rate. Where scope depends on your records, we quote after reviewing them.' },
+  { q: 'Which currency are prices in?', a: 'The currency is stated beside each published price. Taxes and third-party fees are noted on each rate.' },
+  { q: 'Can I change scope later?', a: 'Yes. Scope changes go through your relationship lead and are confirmed before they affect your quote.' },
+];
+
+export const marketSteps = (market: string): Feature[] => [
+  { icon: MessagesSquare, title: 'Tell us your set-up', text: `Share your ${market} entity, software and volumes in the enquiry form.` },
+  { icon: Handshake, title: 'Meet your relationship lead', text: 'Your lead scopes the work with you and agrees collaboration hours that suit your time zone.' },
+  { icon: Workflow, title: 'Onboard and deliver', text: 'Delivery starts under agreed checklists, with review before each handoff.' },
+];
+export const marketServices = ['monthly-bookkeeping', 'accounts-payable', 'accounts-receivable', 'month-end-year-end', 'financial-reporting', 'payroll-support'];

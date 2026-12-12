@@ -1,3 +1,5 @@
+import { FeatureGrid, FaqList, CtaBand } from '@/components/sections';
+import { pricingHow, pricingFaqs } from '@/content/details';
 import Link from 'next/link';
 import PageHero from '@/components/PageHero';
 import { Tag } from 'lucide-react';
@@ -53,6 +55,9 @@ export default async function Pricing() {
           </tbody>
         </table>
       </div>
+      <FeatureGrid title="How pricing works" intro="Every quote states scope, approvals, pricing basis, currency, taxes and third-party fees." items={pricingHow} cols={4} />
+      <FaqList title="Pricing questions" items={pricingFaqs} />
+      <CtaBand title="Want a quote for your scope?" href={quoteHref()} label="Request a quote" />
     </div>
     </>
   );

@@ -1,0 +1,123 @@
+import Link from 'next/link';
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
+import Reveal from '@/components/Reveal';
+import { IconTile } from '@/components/icons';
+
+export type Feature = { icon: LucideIcon; title: string; text: string };
+
+export function SectionHead({ title, intro, id }: { title: string; intro?: string; id?: string }) {
+  return (
+    <Reveal className="max-w-2xl">
+      <h2 id={id} className="text-3xl">{title}</h2>
+      <span aria-hidden className="mt-3 block h-1 w-12 rounded bg-gold" />
+      {intro && <p className="mt-3 text-ink-soft">{intro}</p>}
+    </Reveal>
+  );
+}
+
+/** Numbered process steps with icons. */
+export function Steps({ items, title, intro }: { items: Feature[]; title: string; intro?: string }) {
+  return (
+    <section className="mt-16" aria-label={title}>
+      <SectionHead title={title} intro={intro} />
+      <ol className={`mt-6 grid gap-4 sm:grid-cols-2 ${items.length >= 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'}`}>
+        {items.map(({ icon, title: t, text }, n) => (
+          <Reveal as="li" key={t} delay={n * 80} className="card group">
+            <div className="flex items-center justify-between"><IconTile icon={icon} /><span aria-hidden className="font-serif text-3xl text-gold-600/60">{n + 1}</span></div>
+            <h3 className="mt-4 text-lg"><span className="sr-only">Step {n + 1}: </span>{t}</h3>
+            <p className="mt-2 text-sm text-ink-soft">{text}</p>
+          </Reveal>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+/** Icon feature cards. */
+export function FeatureGrid({ items, title, intro, cols = 3 }: { items: Feature[]; title: string; intro?: string; cols?: 2 | 3 | 4 }) {
+  const c = cols === 4 ? 'lg:grid-cols-4' : cols === 2 ? 'lg:grid-cols-2' : 'lg:grid-cols-3';
+  return (
+    <section className="mt-16" aria-label={title}>
+      <SectionHead title={title} intro={intro} />
+      <ul className={`mt-6 grid gap-4 sm:grid-cols-2 ${c}`}>
+        {items.map(({ icon, title: t, text }, n) => (
+          <Reveal as="li" key={t} delay={(n % 3) * 80} className="card lift group">
+            <IconTile icon={icon} /><h3 className="mt-4 text-lg">{t}</h3><p className="mt-2 text-sm text-ink-soft">{text}</p>
+          </Reveal>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/** Ticked list in a card. */
+export function Checklist({ title, items }: { title: string; items: string[] }) {
+  return (
+    <Reveal className="card">
+      <h3 className="text-xl">{title}</h3>
+      <ul className="mt-4 space-y-2.5">
+        {items.map((t) => (
+          <li key={t} className="flex items-start gap-2.5 text-sm text-ink-soft"><CheckCircle2 size={18} aria-hidden className="mt-0.5 shrink-0 text-gold-600" /><span>{t}</span></li>
+        ))}
+      </ul>
+    </Reveal>
+  );
+}
+
+export function TwoLists({ left, right }: { left: { title: string; items: string[] }; right: { title: string; items: string[] } }) {
+  return <section className="mt-16 grid gap-4 md:grid-cols-2"><Checklist {...left} /><Checklist {...right} /></section>;
+}
+
+export function FaqList({ items, title = 'Common questions' }: { items: { q: string; a: string }[]; title?: string }) {
+  return (
+    <section className="mt-16 max-w-3xl" aria-label={title}>
+      <SectionHead title={title} />
+      <div className="mt-6 divide-y divide-warm-300 rounded-card bg-white px-5 shadow-card">
+        {items.map((f) => (
+          <details key={f.q} className="group py-4">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-medium text-navy">{f.q}<span aria-hidden className="text-xl text-gold-600 transition-transform group-open:rotate-45">+</span></summary>
+            <p className="mt-2 text-ink-soft">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export function CtaBand({ title, text, href, label, secondary }: { title: string; text?: string; href: string; label: string; secondary?: { href: string; label: string } }) {
+  return (
+    <Reveal className="mt-16 rounded-card bg-navy p-8 text-white md:p-10">
+      <div className="flex flex-col items-start justify-between gap-5 md:flex-row md:items-center">
+        <div className="max-w-xl"><h2 className="font-serif text-2xl !text-white md:text-3xl">{title}</h2>{text && <p className="mt-2 text-warm-300">{text}</p>}</div>
+        <div className="flex flex-wrap gap-3">
+          <Link href={href} className="btn-gold arrow-link gap-2">{label}<ArrowRight size={15} aria-hidden /></Link>
+          {secondary && <Link href={secondary.href} className="btn border border-white text-white hover:bg-white hover:text-navy">{secondary.label}</Link>}
+        </div>
+      </div>
+    </Reveal>
+  );
+}
+
+import { iconFor } from '@/components/icons';
+import type { Service } from '@/content/seed';
+
+/** Cards linking to services by slug (falls back to the workstream hub page if the slug is a workstream). */
+export function ServiceCards({ slugs, all, title, intro }: { slugs: string[]; all: Service[]; title: string; intro?: string }) {
+  const list = slugs.map((sl) => all.find((s) => s.slug === sl)).filter((s): s is Service => !!s);
+  if (!list.length) return null;
+  return (
+    <section className="mt-16" aria-label={title}>
+      <SectionHead title={title} intro={intro} />
+      <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {list.map((s, n) => (
+          <Reveal as="li" key={s.slug} delay={n * 80} className="card lift group">
+            <IconTile icon={iconFor.service(s.slug)} />
+            <h3 className="mt-4 text-lg"><Link href={`/services/${s.kind === 'core' ? s.slug : s.page}`} className="hover:text-gold-600">{s.name}</Link></h3>
+            <p className="mt-2 text-sm text-ink-soft">{s.summary}</p>
+          </Reveal>
+        ))}
+      </ul>
+    </section>
+  );
+}

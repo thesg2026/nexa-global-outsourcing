@@ -7,6 +7,9 @@ import { loadPage as load } from '@/lib/pages';
 import { applyRedirect } from '@/lib/redirects';
 import Blocks from '@/components/Blocks';
 import { images } from '@/content/images';
+import { FeatureGrid, Steps } from '@/components/sections';
+import { whyNexa, controls, afterEnquiry } from '@/content/details';
+import ContactCards from '@/components/ContactCards';
 import TeamGallery from '@/components/TeamGallery';
 
 export const revalidate = 300;
@@ -25,9 +28,13 @@ export default async function StaticPage({ params }: { params: Promise<{ page: s
   return (
     <>
       <PageHero title={p.title} eyebrow={slug === 'about' ? 'About' : slug === 'contact' ? 'Contact' : undefined} icon={slug === 'contact' ? Mail : slug === 'about' ? Info : slug === 'why-nexa' ? ShieldCheck : FileText} image={slug === 'about' ? images.about : slug === 'contact' ? images.contact : null} />
-    <div className="container-x max-w-3xl py-14">
-      <Blocks blocks={p.blocks} />
+    <div className="container-x py-14"><div className="max-w-3xl">
+      <Blocks blocks={p.blocks} /></div>
       {slug === 'about' && <TeamGallery title="How we work" />}
+      {slug === 'about' && <FeatureGrid title="Why clients choose NEXA" items={whyNexa} />}
+      {slug === 'why-nexa' && <FeatureGrid title="What you can expect" items={controls} cols={4} />}
+      {slug === 'contact' && <ContactCards />}
+      {slug === 'contact' && <Steps title="What happens after you enquire" items={afterEnquiry} />}
     </div>
     </>
   );
