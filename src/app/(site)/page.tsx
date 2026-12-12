@@ -7,8 +7,8 @@ import { loadPage } from '@/lib/pages';
 import { images } from '@/content/images';
 import { iconFor, IconTile } from '@/components/icons';
 import Reveal from '@/components/Reveal';
-import { FeatureGrid } from '@/components/sections';
-import { whyNexa } from '@/content/details';
+import { FeatureGrid, ProblemSolver, Split, ProofSection } from '@/components/sections';
+import { whyNexa, problems } from '@/content/details';
 import HeroSlideshow from '@/components/HeroSlideshow';
 import TeamGallery from '@/components/TeamGallery';
 
@@ -30,13 +30,13 @@ export default async function Home() {
 
   return (
     <>
-      <HeroSlideshow slides={slides}>
-        <div className="container-x relative py-20 md:py-28 lg:py-32">
+      <HeroSlideshow slides={slides} className="flex min-h-[min(calc(100svh-4rem),58rem)] items-center md:min-h-[min(calc(100svh-6.25rem),58rem)]">
+        <div className="container-x relative w-full py-16 sm:py-20 lg:py-24">
           <div className="max-w-3xl">
             <p className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-navy/40 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-gold backdrop-blur">
               <ShieldCheck size={14} aria-hidden /> {SITE.historyLine}
             </p>
-            <h1 className="mt-5 font-serif text-4xl !text-white md:text-6xl">
+            <h1 className="mt-5 font-serif text-[clamp(2rem,5.5vw,4rem)] leading-tight !text-white">
               {headline?.type === 'heading' ? headline.text : 'One Outsourcing Partner for Your Entire Finance Operation'}
             </h1>
             <p className="mt-5 max-w-2xl text-lg text-warm-300 md:text-xl">{sub?.type === 'paragraph' ? sub.text : ''}</p>
@@ -75,6 +75,8 @@ export default async function Home() {
           <div className="mt-5 flex flex-wrap gap-3"><Link className="btn-gold" href="/who-we-help/businesses">See outsourced finance</Link><Link className="btn-outline" href="/pricing#models">Compare models</Link></div>
         </Reveal>
       </section>
+
+      <div className="container-x"><ProblemSolver items={problems} /></div>
 
       <div className="container-x"><FeatureGrid title="Why NEXA" intro="One accountable team, a review step before handoff, and clear roles for you and for us." items={whyNexa} /></div>
 
@@ -136,6 +138,15 @@ export default async function Home() {
           })}
         </ul>
       </section>
+
+      <div className="container-x">
+        <Split title="Delivered from Nepal, led in your market" img={images.markets.np}>
+          <p>NEXA’s delivery teams work from Nepal. In each market you work with a relationship lead who owns onboarding, scope changes, check-ins and escalations, so there is one person to talk to.</p>
+          <p>Work is produced by specialists and checked by a reviewer before it reaches you. You keep final approval for payments and statutory sign-off.</p>
+          <Link href="/about" className="arrow-link inline-flex items-center gap-2 font-semibold text-navy underline">About NEXA <ArrowRight size={16} aria-hidden /></Link>
+        </Split>
+        <ProofSection />
+      </div>
 
       <section className="container-x mt-20">
         <Reveal><h2 className="text-3xl">Markets</h2></Reveal>

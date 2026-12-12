@@ -1,3 +1,5 @@
+import { FeatureGrid, Steps, CtaBand } from '@/components/sections';
+import { controls, deliverySteps } from '@/content/details';
 import Link from 'next/link';
 import PageHero from '@/components/PageHero';
 import { Factory } from 'lucide-react';
@@ -23,6 +25,9 @@ export default function Industries() {
           </ul>
         </section>
       ))}
+      <FeatureGrid title="The same approach in every sector" intro="Whatever the industry, the engagement runs the same way: scope, access, production with review, then a documented handoff." items={controls} cols={4} />
+      <Steps title="How an engagement runs" items={deliverySteps} />
+      <CtaBand title="Do not see your sector?" text="Tell us what you do. Most finance work is common across industries, and we will confirm scope in your quote." href="/request-a-quote" label="Request a quote" />
     </div>
     </>
   );

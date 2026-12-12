@@ -104,3 +104,18 @@ export const marketSteps = (market: string): Feature[] => [
   { icon: Workflow, title: 'Onboard and deliver', text: 'Delivery starts under agreed checklists, with review before each handoff.' },
 ];
 export const marketServices = ['monthly-bookkeeping', 'accounts-payable', 'accounts-receivable', 'month-end-year-end', 'financial-reporting', 'payroll-support'];
+
+import { Hourglass, Boxes, Calculator, ClipboardList, Banknote, TrendingUp } from 'lucide-react';
+import type { Problem } from '@/components/sections';
+
+export const problems: Problem[] = [
+  { icon: Hourglass, problem: 'Month-end takes too long', answer: 'A structured close with a checklist, schedules and a clean handoff to your accountant.', href: '/services/month-end-year-end' },
+  { icon: ClipboardList, problem: 'The bookkeeping backlog keeps growing', answer: 'Catch-up and cleanup work to clear the backlog, then monthly bookkeeping to keep it clear.', href: '/services/catch-up-cleanup-migrations' },
+  { icon: Users, problem: 'We need capacity at peak times', answer: 'White-label or dedicated capacity for overflow and seasonal workloads under your procedures.', href: '/who-we-help/accounting-firms' },
+  { icon: Boxes, problem: 'Several entities and currencies', answer: 'Multi-entity and multi-currency accounting with consistent processes across the group.', href: '/services/group-and-multi-currency' },
+  { icon: Banknote, problem: 'Payables and receivables are untidy', answer: 'Bill entry, approvals routing, invoicing, ageing and collections support.', href: '/services/accounts-payable' },
+  { icon: TrendingUp, problem: 'We have no finance lead yet', answer: 'Fractional controller or CFO support: recurring management reporting, budgets and cash-flow views.', href: '/services/virtual-controller-cfo' },
+  { icon: Calculator, problem: 'Reports arrive late or unclear', answer: 'Management accounts, KPI dashboards and variance commentary on a schedule you agree.', href: '/services/financial-reporting' },
+  { icon: FileSearch, problem: 'An audit or due diligence is coming', answer: 'Audit-readiness schedules and transaction support. NEXA does not perform the audit itself.', href: '/services/audit-and-transaction-support' },
+  { icon: Workflow, problem: 'Our finance tools do not talk to each other', answer: 'Accounting systems set-up, automation and dashboards that remove manual re-keying.', href: '/services/systems-data-and-impact' },
+];

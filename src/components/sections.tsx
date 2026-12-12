@@ -121,3 +121,68 @@ export function ServiceCards({ slugs, all, title, intro }: { slugs: string[]; al
     </section>
   );
 }
+
+import { proof } from '@/content/proof';
+import Image from 'next/image';
+import { Quote, BadgeCheck } from 'lucide-react';
+
+/** Renders only the proof NEXA has verified and added in src/content/proof.ts. Renders nothing when empty. */
+export function ProofSection() {
+  const { stats, clients, testimonials, credentials } = proof;
+  if (!stats.length && !clients.length && !testimonials.length && !credentials.length) return null;
+  return (
+    <section className="mt-16" aria-label="Track record">
+      <SectionHead title="Our track record" />
+      {stats.length > 0 && (
+        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {stats.map((s) => (<Reveal as="li" key={s.label} className="card text-center"><p className="font-serif text-4xl text-navy">{s.value}</p><p className="mt-1 text-sm text-ink-soft">{s.label}</p></Reveal>))}
+        </ul>
+      )}
+      {credentials.length > 0 && (
+        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {credentials.map((c) => (<Reveal as="li" key={c.title} className="card flex gap-3"><BadgeCheck aria-hidden className="mt-0.5 shrink-0 text-gold-600" /><div><h3 className="text-lg">{c.title}</h3><p className="mt-1 text-sm text-ink-soft">{c.detail}</p></div></Reveal>))}
+        </ul>
+      )}
+      {testimonials.length > 0 && (
+        <ul className="mt-6 grid gap-4 md:grid-cols-2">
+          {testimonials.map((t) => (<Reveal as="li" key={t.name} className="card"><Quote aria-hidden className="text-gold-600" /><blockquote className="mt-3 text-ink">{t.quote}</blockquote><p className="mt-3 text-sm font-semibold text-navy">{t.name}</p><p className="text-sm text-ink-soft">{t.role}</p></Reveal>))}
+        </ul>
+      )}
+      {clients.length > 0 && (
+        <ul className="mt-8 flex flex-wrap items-center gap-x-10 gap-y-6">
+          {clients.map((c) => (<li key={c.name}><Image src={c.logo} alt={c.name} width={140} height={48} className="h-10 w-auto object-contain opacity-80" /></li>))}
+        </ul>
+      )}
+    </section>
+  );
+}
+
+export type Problem = { icon: LucideIcon; problem: string; answer: string; href: string };
+/** "If this is your situation" cards: each pairs a common finance problem with the NEXA service that addresses it. */
+export function ProblemSolver({ items, title = 'Whatever is slowing your finance team down', intro }: { items: Problem[]; title?: string; intro?: string }) {
+  return (
+    <section className="mt-16" aria-label={title}>
+      <SectionHead title={title} intro={intro} />
+      <ul className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {items.map(({ icon, problem, answer, href }, n) => (
+          <Reveal as="li" key={problem} delay={(n % 3) * 80} className="card lift group flex flex-col">
+            <IconTile icon={icon} />
+            <h3 className="mt-4 text-lg">{problem}</h3>
+            <p className="mt-2 flex-1 text-sm text-ink-soft">{answer}</p>
+            <Link href={href} className="arrow-link mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-navy underline">See how we help <ArrowRight size={14} aria-hidden /></Link>
+          </Reveal>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/** Image beside text, used for "Delivered from Nepal" style storytelling blocks. */
+export function Split({ title, children, img, flip = false }: { title: string; children: React.ReactNode; img: { src: string; width: number; height: number } | null; flip?: boolean }) {
+  return (
+    <section className="mt-16 grid items-center gap-8 lg:grid-cols-2" aria-label={title}>
+      <Reveal className={flip ? 'lg:order-2' : ''}><h2 className="text-3xl">{title}</h2><span aria-hidden className="mt-3 block h-1 w-12 rounded bg-gold" /><div className="mt-4 space-y-3 text-ink-soft">{children}</div></Reveal>
+      {img && <Reveal delay={100}><Image src={img.src} alt="" width={img.width} height={img.height} sizes="(min-width: 1024px) 50vw, 100vw" className="h-auto w-full rounded-card object-cover shadow-card" /></Reveal>}
+    </section>
+  );
+}

@@ -7,8 +7,8 @@ import { loadPage as load } from '@/lib/pages';
 import { applyRedirect } from '@/lib/redirects';
 import Blocks from '@/components/Blocks';
 import { images } from '@/content/images';
-import { FeatureGrid, Steps } from '@/components/sections';
-import { whyNexa, controls, afterEnquiry } from '@/content/details';
+import { FeatureGrid, Steps, ProofSection, ProblemSolver } from '@/components/sections';
+import { whyNexa, controls, afterEnquiry, problems } from '@/content/details';
 import ContactCards from '@/components/ContactCards';
 import TeamGallery from '@/components/TeamGallery';
 
@@ -31,6 +31,8 @@ export default async function StaticPage({ params }: { params: Promise<{ page: s
     <div className="container-x py-14"><div className="max-w-3xl">
       <Blocks blocks={p.blocks} /></div>
       {slug === 'about' && <TeamGallery title="How we work" />}
+      {slug === 'about' && <ProofSection />}
+      {slug === 'about' && <ProblemSolver items={problems} />}
       {slug === 'about' && <FeatureGrid title="Why clients choose NEXA" items={whyNexa} />}
       {slug === 'why-nexa' && <FeatureGrid title="What you can expect" items={controls} cols={4} />}
       {slug === 'contact' && <ContactCards />}

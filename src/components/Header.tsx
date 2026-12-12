@@ -1,5 +1,6 @@
 'use client';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { Menu, X, ChevronDown, ArrowRight, Briefcase, Users, Factory, Globe, Tag, Info, MapPin, Building2, Calculator } from 'lucide-react';
@@ -9,7 +10,8 @@ import { iconFor } from '@/components/icons';
 
 type Item = { label: string; href: string };
 type Kind = 'service' | 'industry' | 'market' | 'audience';
-type Group = { label: string; href: string; icon?: string; columns?: { title: string; kind?: Kind; items: Item[] }[] };
+type Feature = { src: string; width: number; height: number; title: string; text: string; href: string };
+type Group = { label: string; href: string; icon?: string; feature?: Feature; columns?: { title: string; kind?: Kind; items: Item[] }[] };
 
 const GROUP_ICONS: Record<string, LucideIcon> = { services: Briefcase, who: Users, industries: Factory, markets: Globe, pricing: Tag, about: Info };
 
@@ -61,18 +63,18 @@ export default function Header({ groups, cta = 'Request a Quote' }: { groups: Gr
             const cls = `flex min-h-11 items-center gap-1.5 rounded-lg px-3 text-sm font-medium transition-colors hover:bg-gold-100 hover:text-navy ${on ? 'text-navy' : 'text-ink-soft'}`;
             const underline = <span aria-hidden className={`absolute inset-x-3 -bottom-px h-0.5 rounded bg-gold transition-opacity ${on ? 'opacity-100' : 'opacity-0'}`} />;
             return g.columns ? (
-              <div key={g.label} className="relative" onMouseEnter={() => setOpen(g.label)} onMouseLeave={() => setOpen(null)}>
+              <div key={g.label} className="flex h-16 items-center" onMouseEnter={() => setOpen(g.label)} onMouseLeave={() => setOpen(null)}>
                 <button aria-expanded={open === g.label} aria-haspopup="true" onClick={() => setOpen(open === g.label ? null : g.label)} className={`${cls} relative`}>
                   {Icon && <Icon size={16} aria-hidden className="text-gold-600" />}{g.label}
                   <ChevronDown size={14} aria-hidden className={`transition-transform ${open === g.label ? 'rotate-180' : ''}`} />{underline}
                 </button>
                 {open === g.label && (
-                  <div className={`hdr-in absolute top-full z-50 rounded-card border border-warm-300 bg-white shadow-card ${g.columns.length > 2 ? 'left-1/2 w-[52rem] -translate-x-1/2' : g.columns.length === 2 ? 'left-0 w-[40rem]' : 'left-0 w-80'}`}>
-                    <div className="p-6">
-                      <div className={`grid gap-6 ${g.columns.length > 2 ? 'grid-cols-4' : g.columns.length === 2 ? 'grid-cols-2' : 'grid-cols-1'}`}>
+                  <div className="hdr-in absolute inset-x-0 top-full z-50 border-b border-warm-300 bg-white shadow-card">
+                    <div className="container-x grid gap-8 py-8 lg:grid-cols-[1fr_18rem]">
+                      <div className={`grid gap-8 ${g.columns.length > 3 ? 'grid-cols-4' : g.columns.length === 3 ? 'grid-cols-3' : g.columns.length === 2 ? 'grid-cols-2' : 'grid-cols-1'}`}>
                         {g.columns.map((c) => (
                           <div key={c.title}>
-                            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-soft">{c.title}</p>
+                            <p className="mb-2 border-b border-warm-300 pb-2 text-xs font-semibold uppercase tracking-wide text-ink-soft">{c.title}</p>
                             <ul className="space-y-0.5">
                               {c.items.map((it) => {
                                 const I = itemIcon(c.kind, it.href);
@@ -88,10 +90,23 @@ export default function Header({ groups, cta = 'Request a Quote' }: { groups: Gr
                           </div>
                         ))}
                       </div>
+                      {g.feature && (
+                        <Link href={g.feature.href} onClick={() => setOpen(null)} className="group relative hidden overflow-hidden rounded-card bg-navy lg:block">
+                          <Image src={g.feature.src} alt="" width={g.feature.width} height={g.feature.height} sizes="288px" className="h-full min-h-56 w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                          <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-navy via-navy/40 to-transparent" />
+                          <span className="absolute inset-x-0 bottom-0 p-4 text-white">
+                            <span className="block font-serif text-lg">{g.feature.title}</span>
+                            <span className="mt-1 block text-xs text-warm-300">{g.feature.text}</span>
+                            <span className="arrow-link mt-2 inline-flex items-center gap-1 text-xs font-semibold text-gold">Explore <ArrowRight size={12} aria-hidden /></span>
+                          </span>
+                        </Link>
+                      )}
                     </div>
-                    <div className="flex items-center justify-between rounded-b-card bg-navy px-6 py-3 text-sm text-white">
-                      <Link href={g.href} onClick={() => setOpen(null)} className="arrow-link inline-flex items-center gap-2 font-semibold hover:text-gold">View all {g.label.toLowerCase()} <ArrowRight size={14} aria-hidden /></Link>
-                      <Link href={quoteHref()} onClick={() => setOpen(null)} className="text-warm-300 hover:text-gold">Request a quote</Link>
+                    <div className="bg-navy">
+                      <div className="container-x flex items-center justify-between py-3 text-sm text-white">
+                        <Link href={g.href} onClick={() => setOpen(null)} className="arrow-link inline-flex items-center gap-2 font-semibold hover:text-gold">View all {g.label.toLowerCase()} <ArrowRight size={14} aria-hidden /></Link>
+                        <Link href={quoteHref()} onClick={() => setOpen(null)} className="text-warm-300 hover:text-gold">Request a quote</Link>
+                      </div>
                     </div>
                   </div>
                 )}

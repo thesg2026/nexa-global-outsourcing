@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUp, Mail, MapPin, Phone, MessageCircle, ShieldCheck, L
 import Header from './Header';
 import { getServices, getContact, getNav, seed } from '@/lib/data';
 import { SITE, quoteHref } from '@/lib/site';
+import { images, type Img } from '@/content/images';
 
 export default async function SiteShell({ children }: { children: React.ReactNode }) {
   const services = await getServices();
@@ -30,12 +31,19 @@ export default async function SiteShell({ children }: { children: React.ReactNod
     { label: 'Pricing', icon: 'pricing', href: '/pricing' },
     { label: 'About', icon: 'about', href: '/about' },
   ];
+  const feat = (img: Img, title: string, text: string, href: string) => (img ? { src: img.src, width: img.width, height: img.height, title, text, href } : undefined);
+  const features: Record<string, ReturnType<typeof feat>> = {
+    Services: feat(images.services['monthly-bookkeeping'], 'Core services and workstreams', 'From daily bookkeeping to CFO support.', '/services'),
+    'Who We Help': feat(images.whiteLabel, 'White-label for accounting firms', 'Production under your procedures.', '/who-we-help/accounting-firms'),
+    Industries: feat(images.industries['technology-saas'], 'Sector-specific finance work', `${seed.industries.length} industries, one approach.`, '/industries'),
+    Markets: feat(images.markets.au, 'Australia, UK and US', 'Relationship teams in your market.', '/markets'),
+  };
   const o = nav.groups ?? {};
   const rank = (l: string) => { const i = (nav.order ?? []).indexOf(l); return i === -1 ? 99 : i; };
   const groups = base
     .filter((g) => !o[g.label]?.hidden)
     .sort((a, b) => rank(a.label) - rank(b.label))
-    .map((g) => ({ ...g, label: o[g.label]?.label || g.label, href: o[g.label]?.href || g.href }));
+    .map((g) => ({ ...g, feature: features[g.label], label: o[g.label]?.label || g.label, href: o[g.label]?.href || g.href }));
 
   const contact = await getContact();
   const wa = contact.whatsapp ? `https://wa.me/${contact.whatsapp.replace(/\D/g, '')}` : null;
