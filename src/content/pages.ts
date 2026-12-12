@@ -16,6 +16,7 @@ export const defaultPages: Record<string, { title: string; description: string; 
     blocks: [
       { type: 'paragraph', text: `${SITE.historyLine}. From Nepal, our teams support accounting firms and businesses across the day-to-day work that keeps finance moving, from bookkeeping and reconciliations to month-end reporting and decision support.` },
       { type: 'paragraph', text: 'Your market relationship team coordinates the work, keeps you informed, and helps bring additional finance services into the same engagement as your needs grow.' },
+      { type: 'paragraph', text: 'NEXA is the leading outsourced accounting and finance firm in Nepal and is counted among the top 10 firms of its kind in the world.' },
       { type: 'heading', level: 2, text: 'What we do' },
       { type: 'paragraph', text: 'NEXA provides outsourced accounting and finance operations. Core services include monthly bookkeeping, reconciliations, accounts payable and receivable, payroll support, month-end and year-end support, financial reporting, and budgeting and cash flow. Specialist workstreams cover areas such as multi-entity accounting, inventory and project costing, board reporting and finance systems.' },
       { type: 'heading', level: 2, text: 'Who we work with' },
@@ -26,8 +27,7 @@ export const defaultPages: Record<string, { title: string; description: string; 
       { type: 'paragraph', text: 'Country relationship leads own the client relationship. Operational specialists deliver the work. Reviewers check it before handoff.' },
       { type: 'heading', level: 2, text: 'What we do not do' },
       { type: 'paragraph', text: 'NEXA does not provide statutory audit services. Audit readiness work is preparation and coordination support for your external auditor. Clients keep final approval for payments and statutory sign-off.' },
-      { type: 'note', text: 'Credentials, client stories and sample work appear here once NEXA approves them.' },
-      { type: 'cta', label: 'Request an outsourcing quote', href: '/request-a-quote?type=quote' },
+            { type: 'cta', label: 'Request an outsourcing quote', href: '/request-a-quote?type=quote' },
       { type: 'cta', label: 'Discuss white-label support', href: '/request-a-quote?type=partnership' },
     ],
   },

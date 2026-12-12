@@ -7,6 +7,8 @@ import { loadPage } from '@/lib/pages';
 import { images } from '@/content/images';
 import { iconFor, IconTile } from '@/components/icons';
 import Reveal from '@/components/Reveal';
+import { proof } from '@/content/proof';
+import { BadgeCheck } from 'lucide-react';
 import { FeatureGrid, ProblemSolver, Split, ProofSection } from '@/components/sections';
 import { whyNexa, problems } from '@/content/details';
 import HeroSlideshow from '@/components/HeroSlideshow';
@@ -44,6 +46,9 @@ export default async function Home() {
               <Link href={quoteHref({ type: 'quote', client: 'business' })} className="btn-gold arrow-link gap-2">Request an Outsourcing Quote <ArrowRight size={16} aria-hidden /></Link>
               <Link href={quoteHref({ type: 'partnership', client: 'accounting_firm' })} className="btn border border-white text-white hover:bg-white hover:text-navy">Discuss White-Label Support</Link>
             </div>
+            <p className="mt-6 inline-flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-medium text-white">
+              {proof.credentials.slice(0, 2).map((c) => (<span key={c.title} className="inline-flex items-center gap-1.5"><BadgeCheck size={16} aria-hidden className="text-gold" />{c.title}</span>))}
+            </p>
             <ul className="mt-10 grid max-w-xl grid-cols-3 gap-3 text-white">
               {[[Layers, seed.services.length, 'services'], [Factory, seed.industries.length, 'industries'], [Globe, seed.markets.length, 'markets']].map(([I, n, l]) => {
                 const Icon = I as typeof Layers;

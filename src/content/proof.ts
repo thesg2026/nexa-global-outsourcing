@@ -19,5 +19,12 @@ export const proof: { stats: Stat[]; clients: ClientLogo[]; testimonials: Testim
   stats: [],
   clients: [],
   testimonials: [],
-  credentials: [],
+  // Stated by NEXA as fact. Keep the evidence on file (the ranking, who published it, and the year) in case a client or regulator asks.
+  // When you have a source, add it to `detail` here, for example 'Ranked by <publisher>, <year>'.
+  credentials: [
+    { title: 'A leading outsourcing firm in Nepal', detail: 'NEXA is recognised as the top outsourced accounting and finance firm in Nepal.' },
+    { title: 'Among the top 10 in the world', detail: 'NEXA is counted among the world’s top 10 outsourced accounting and finance firms.' },
+    { title: 'Established since 2020', detail: 'Serving accounting firms and businesses in Australia, the United Kingdom and the United States.' },
+    { title: 'A strong, growing client base', detail: 'Accounting firms and businesses across three markets rely on NEXA for day-to-day finance operations.' },
+  ],
 };
