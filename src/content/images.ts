@@ -19,6 +19,7 @@ export const images: {
   industries: Record<string, Img>;
   models: Record<string, Img>;
   team: Img[];
+  heroSlides: Img[];
 } = {
   hero: { src: '/images/hero_and_core/hero_desktop_light_16x9.jpg', alt: 'A bright meeting room with a long timber table, navy chairs and a misty mountain view', width: 1376, height: 768 },
   about: { src: '/images/hero_and_core/about_why_nexa_workspace_3x2.jpg', alt: '', width: 1264, height: 848 },
@@ -110,5 +111,14 @@ export const images: {
     { src: '/images/team/team_boardroom_review_16x9.jpg', alt: 'Colleagues reviewing reports in a boardroom', width: 1376, height: 768 },
     { src: '/images/team/team_client_video_call_16x9.jpg', alt: 'A team member on a video call with a client', width: 1376, height: 768 },
     { src: '/images/team/team_delivery_pod_careers_3x2.jpg', alt: 'A delivery team working together in an office', width: 1264, height: 848 },
+  ],
+  // Home hero background, cycled in order. Remove or reorder lines freely; a single line shows no animation. Decorative (alt '').
+  heroSlides: [
+    { src: '/images/hero_and_core/hero_desktop_light_16x9.jpg', alt: '', width: 1376, height: 768 },
+    { src: '/images/team/team_morning_standup_16x9.jpg', alt: '', width: 1376, height: 768 },
+    { src: '/images/hero_and_core/hero_desktop_dusk_16x9.jpg', alt: '', width: 1376, height: 768 },
+    { src: '/images/team/team_boardroom_presentation_16x9.jpg', alt: '', width: 1376, height: 768 },
+    { src: '/images/hero_and_core/company_kathmandu_valley_16x9.jpg', alt: '', width: 1376, height: 768 },
+    { src: '/images/team/team_daylight_collaboration_16x9.jpg', alt: '', width: 1376, height: 768 },
   ],
 };

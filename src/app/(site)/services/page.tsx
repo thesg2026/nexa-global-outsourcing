@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import PageHero from '@/components/PageHero';
+import { Briefcase } from 'lucide-react';
 import Reveal from '@/components/Reveal';
 import { iconFor, IconTile } from '@/components/icons';
 import type { Metadata } from 'next';
@@ -12,9 +14,9 @@ export default async function Services() {
   const pages = new Map<string, typeof all>();
   all.filter((s) => s.kind === 'workstream').forEach((s) => pages.set(s.page, [...(pages.get(s.page) ?? []), s]));
   return (
+    <>
+      <PageHero title="Outsourcing services" intro={seed.AUDIT_EXCLUSION} eyebrow="Services" icon={Briefcase}><Link href="/pricing" className="btn border border-white text-white hover:bg-white hover:text-navy">See pricing</Link></PageHero>
     <div className="container-x py-14">
-      <h1 className="text-4xl">Outsourcing services</h1>
-      <p className="mt-3 max-w-2xl text-ink-soft">{seed.AUDIT_EXCLUSION}</p>
       <h2 className="mt-12 text-2xl">Core services</h2>
       <ul className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {all.filter((s) => s.kind === 'core').map((s) => (
@@ -29,5 +31,6 @@ export default async function Services() {
         ))}
       </ul>
     </div>
+    </>
   );
 }

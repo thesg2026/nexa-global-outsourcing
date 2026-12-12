@@ -1,13 +1,13 @@
 import Link from 'next/link';
-import { ArrowRight, Building2, Calculator, ClipboardCheck, KeyRound, Search, ShieldCheck, Workflow, MapPin } from 'lucide-react';
+import { ArrowRight, Factory, Globe, Layers, Building2, Calculator, ClipboardCheck, KeyRound, Search, ShieldCheck, Workflow, MapPin } from 'lucide-react';
 import { getServices, seed } from '@/lib/data';
 import { SITE, quoteHref } from '@/lib/site';
 import { loadPage } from '@/lib/pages';
 import { images } from '@/content/images';
 import { iconFor, IconTile } from '@/components/icons';
 import Reveal from '@/components/Reveal';
-import HeroVisual from '@/components/HeroVisual';
-import Picture from '@/components/Picture';
+import HeroSlideshow from '@/components/HeroSlideshow';
+import TeamGallery from '@/components/TeamGallery';
 
 export const revalidate = 300;
 
@@ -21,32 +21,41 @@ const steps = [
 export default async function Home() {
   const core = (await getServices()).filter((s) => s.kind === 'core').slice(0, 8);
   const home = await loadPage('home');
+  const slides = images.heroSlides.filter((x): x is NonNullable<typeof x> => !!x);
   const headline = home?.blocks.find((b) => b.type === 'heading');
   const sub = home?.blocks.find((b) => b.type === 'paragraph');
 
   return (
     <>
-      <section className="relative overflow-hidden bg-navy text-white">
-        <div className="dots pointer-events-none absolute inset-0 opacity-60" aria-hidden />
-        <div className="container-x relative grid items-center gap-10 py-16 md:py-24 lg:grid-cols-[1.1fr_0.9fr]">
-          <div>
-            <p className="inline-flex items-center gap-2 rounded-full border border-white/20 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-gold">
+      <HeroSlideshow slides={slides}>
+        <div className="container-x relative py-20 md:py-28 lg:py-32">
+          <div className="max-w-3xl">
+            <p className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-navy/40 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-gold backdrop-blur">
               <ShieldCheck size={14} aria-hidden /> {SITE.historyLine}
             </p>
-            <h1 className="mt-5 max-w-3xl font-serif text-4xl !text-white md:text-5xl">
+            <h1 className="mt-5 font-serif text-4xl !text-white md:text-6xl">
               {headline?.type === 'heading' ? headline.text : 'One Outsourcing Partner for Your Entire Finance Operation'}
             </h1>
-            <p className="mt-5 max-w-2xl text-lg text-warm-300">{sub?.type === 'paragraph' ? sub.text : ''}</p>
+            <p className="mt-5 max-w-2xl text-lg text-warm-300 md:text-xl">{sub?.type === 'paragraph' ? sub.text : ''}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href={quoteHref({ type: 'quote', client: 'business' })} className="btn-gold arrow-link gap-2">Request an Outsourcing Quote <ArrowRight size={16} aria-hidden /></Link>
               <Link href={quoteHref({ type: 'partnership', client: 'accounting_firm' })} className="btn border border-white text-white hover:bg-white hover:text-navy">Discuss White-Label Support</Link>
             </div>
-          </div>
-          <div className="mx-auto w-full max-w-md lg:max-w-none">
-            <Picture img={images.hero} priority sizes="(min-width: 1024px) 40vw, 90vw" fallback={<HeroVisual className="h-auto w-full" />} />
+            <ul className="mt-10 grid max-w-xl grid-cols-3 gap-3 text-white">
+              {[[Layers, seed.services.length, 'services'], [Factory, seed.industries.length, 'industries'], [Globe, seed.markets.length, 'markets']].map(([I, n, l]) => {
+                const Icon = I as typeof Layers;
+                return (
+                  <li key={l as string} className="rounded-xl border border-white/15 bg-navy/50 p-3 backdrop-blur">
+                    <Icon size={18} aria-hidden className="text-gold" />
+                    <p className="mt-1 font-serif text-2xl">{n as number}</p>
+                    <p className="text-xs uppercase tracking-wide text-warm-300">{l as string}</p>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         </div>
-      </section>
+      </HeroSlideshow>
 
       <section className="container-x mt-16 grid gap-6 md:grid-cols-2" aria-labelledby="paths">
         <h2 id="paths" className="sr-only">Choose your path</h2>
@@ -95,6 +104,8 @@ export default async function Home() {
           </ol>
         </div>
       </section>
+
+      <div className="container-x"><TeamGallery title="How we work" start={2} /></div>
 
       <section className="container-x mt-20">
         <Reveal><h2 className="text-3xl">Markets</h2></Reveal>

@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import PageHero from '@/components/PageHero';
+import { Factory } from 'lucide-react';
 import Reveal from '@/components/Reveal';
 import { iconFor, IconTile } from '@/components/icons';
 import type { Metadata } from 'next';
@@ -8,9 +10,9 @@ export const metadata: Metadata = { title: 'Industries', description: 'Finance w
 
 export default function Industries() {
   return (
+    <>
+      <PageHero title="Industries" intro="Each sector page starts from the finance work involved. A sector is presented as a capability once NEXA confirms delivery scope." eyebrow="Industries" icon={Factory}></PageHero>
     <div className="container-x py-14">
-      <h1 className="text-4xl">Industries</h1>
-      <p className="mt-3 max-w-2xl text-ink-soft">Each sector page starts from the finance work involved. A sector is presented as a capability once NEXA confirms delivery scope.</p>
       {Object.entries(seed.industryGroups).map(([g, title]) => (
         <section key={g} className="mt-10">
           <h2 className="text-2xl">{title}</h2>
@@ -22,5 +24,6 @@ export default function Industries() {
         </section>
       ))}
     </div>
+    </>
   );
 }

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ArrowRight, ArrowUp, Mail, MapPin, Phone, MessageCircle, ShieldCheck, Linkedin, Facebook, Instagram, Twitter, Briefcase } from 'lucide-react';
 import Header from './Header';
 import { getServices, getContact, getNav, seed } from '@/lib/data';
 import { SITE, quoteHref } from '@/lib/site';
@@ -11,23 +12,23 @@ export default async function SiteShell({ children }: { children: React.ReactNod
   const grouped = Object.entries(seed.industryGroups);
 
   const nav = await getNav();
-  const base = [
-    { label: 'Services', href: '/services', columns: [
-      { title: 'Core services', items: core.map((s) => ({ label: s.name, href: `/services/${s.slug}` })) },
-      { title: 'Specialist workstreams', items: [...pages].map(([slug, label]) => ({ label, href: `/services/${slug}` })) },
+  const base: React.ComponentProps<typeof Header>['groups'] = [
+    { label: 'Services', icon: 'services', href: '/services', columns: [
+      { title: 'Core services', kind: 'service', items: core.map((s) => ({ label: s.name, href: `/services/${s.slug}` })) },
+      { title: 'Specialist workstreams', kind: 'service', items: [...pages].map(([slug, label]) => ({ label, href: `/services/${slug}` })) },
     ] },
-    { label: 'Who We Help', href: '/who-we-help/accounting-firms', columns: [
-      { title: 'Audience', items: [
+    { label: 'Who We Help', icon: 'who', href: '/who-we-help/accounting-firms', columns: [
+      { title: 'Audience', kind: 'audience', items: [
         { label: 'For Accounting Firms', href: '/who-we-help/accounting-firms' },
         { label: 'For Businesses', href: '/who-we-help/businesses' },
       ] },
     ] },
-    { label: 'Industries', href: '/industries', columns: grouped.slice(0, 6).map(([g, title]) => ({
-      title, items: seed.industries.filter((i) => i.group === g).map((i) => ({ label: i.name, href: `/industries/${i.slug}` })),
+    { label: 'Industries', icon: 'industries', href: '/industries', columns: grouped.slice(0, 6).map(([g, title]) => ({
+      title, kind: 'industry' as const, items: seed.industries.filter((i) => i.group === g).map((i) => ({ label: i.name, href: `/industries/${i.slug}` })),
     })).slice(0, 4) },
-    { label: 'Markets', href: '/markets', columns: [{ title: 'Markets', items: seed.markets.map((m) => ({ label: m.name, href: `/markets/${m.path}` })) }] },
-    { label: 'Pricing', href: '/pricing' },
-    { label: 'About', href: '/about' },
+    { label: 'Markets', icon: 'markets', href: '/markets', columns: [{ title: 'Markets', kind: 'market', items: seed.markets.map((m) => ({ label: m.name, href: `/markets/${m.path}` })) }] },
+    { label: 'Pricing', icon: 'pricing', href: '/pricing' },
+    { label: 'About', icon: 'about', href: '/about' },
   ];
   const o = nav.groups ?? {};
   const rank = (l: string) => { const i = (nav.order ?? []).indexOf(l); return i === -1 ? 99 : i; };
@@ -39,47 +40,90 @@ export default async function SiteShell({ children }: { children: React.ReactNod
   const contact = await getContact();
   const wa = contact.whatsapp ? `https://wa.me/${contact.whatsapp.replace(/\D/g, '')}` : null;
   const socials = (['linkedin', 'facebook', 'instagram', 'x'] as const).filter((k) => contact[k]);
+  const SOCIAL = { linkedin: Linkedin, facebook: Facebook, instagram: Instagram, x: Twitter } as const;
   return (
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2">Skip to content</a>
+      <div className="hidden bg-navy text-xs text-warm-300 md:block">
+        <div className="container-x flex h-9 items-center justify-between">
+          <p className="inline-flex items-center gap-1.5"><ShieldCheck size={13} aria-hidden className="text-gold" />{SITE.historyLine}</p>
+          <ul className="flex items-center gap-5">
+            {contact.email && <li><a href={`mailto:${contact.email}`} className="inline-flex items-center gap-1.5 hover:text-gold"><Mail size={13} aria-hidden />{contact.email}</a></li>}
+            {contact.phone_display && <li className="inline-flex items-center gap-1.5"><Phone size={13} aria-hidden />{contact.phone_display}</li>}
+            <li><Link href="/careers" className="inline-flex items-center gap-1.5 hover:text-gold"><Briefcase size={13} aria-hidden />Careers</Link></li>
+          </ul>
+        </div>
+      </div>
       <Header groups={groups} cta={nav.cta || 'Request a Quote'} />
       <main id="main">{children}</main>
-      <footer className="mt-24 bg-navy text-warm">
-        <div className="container-x grid gap-10 py-14 md:grid-cols-4">
-          <div>
-            <p className="font-serif text-2xl text-white">NEXA</p>
-            <p className="mt-3 text-sm text-warm-300">{SITE.historyLine}. Outsourced accounting and finance, delivered from Nepal.</p>
-            <ul className="mt-4 space-y-1 text-sm text-warm-300">
-              {contact.email && <li><a className="hover:text-gold" href={`mailto:${contact.email}`}>{contact.email}</a></li>}
-              {contact.phone_display && <li>{contact.phone_display}</li>}
-              {contact.address && <li>{contact.address}</li>}
-              {socials.map((k) => <li key={k}><a className="capitalize hover:text-gold" href={contact[k]} rel="noopener noreferrer">{k}</a></li>)}
-            </ul>
+
+      <section aria-labelledby="footer-cta" className="relative isolate mt-24 overflow-hidden bg-navy-700 text-white">
+        <div className="dots absolute inset-0 -z-10 opacity-40" aria-hidden />
+        <div className="container-x flex flex-col items-start justify-between gap-6 py-12 md:flex-row md:items-center">
+          <div className="max-w-2xl">
+            <h2 id="footer-cta" className="font-serif text-3xl !text-white">Ready to hand off your finance operation?</h2>
+            <p className="mt-2 text-warm-300">Tell us about your records, software and volumes. We reply with a scoped quote, or a discovery call where the scope needs one.</p>
           </div>
-          <FooterCol title="Services" links={core.slice(0, 7).map((s) => [s.name, `/services/${s.slug}`])} />
-          <FooterCol title="Who we help" links={[['Accounting firms', '/who-we-help/accounting-firms'], ['Businesses', '/who-we-help/businesses'], ...seed.markets.map((m) => [m.name, `/markets/${m.path}`] as [string, string])]} />
-          <FooterCol title="Company" links={[['About', '/about'], ['Why NEXA', '/why-nexa'], ['Contact', '/contact'], ['Careers', '/careers'], ['Resources', '/resources'], ['FAQs', '/resources/faqs'], ['Request a quote', quoteHref()]]} />
+          <div className="flex flex-wrap gap-3">
+            <Link href={quoteHref({ type: 'quote', client: 'business' })} className="btn-gold arrow-link gap-2">Request a quote<ArrowRight size={15} aria-hidden /></Link>
+            <Link href={quoteHref({ type: 'partnership', client: 'accounting_firm' })} className="btn border border-white text-white hover:bg-white hover:text-navy">White-label enquiry</Link>
+          </div>
+        </div>
+      </section>
+
+      <footer className="bg-navy text-warm">
+        <div className="container-x grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+          <div>
+            <Link href="/" className="flex items-center gap-2" aria-label="NEXA home">
+              <span aria-hidden className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-gold font-serif text-lg font-semibold text-navy">N</span>
+              <span className="font-serif text-2xl text-white">NEXA</span>
+            </Link>
+            <p className="mt-3 max-w-xs text-sm text-warm-300">Outsourced accounting and finance, delivered from Nepal for businesses and accounting firms in Australia, the UK and the US.</p>
+            <ul className="mt-5 space-y-2 text-sm text-warm-300">
+              {contact.email && <li className="flex items-center gap-2"><Mail size={15} aria-hidden className="text-gold" /><a className="hover:text-gold" href={`mailto:${contact.email}`}>{contact.email}</a></li>}
+              {contact.phone_display && <li className="flex items-center gap-2"><Phone size={15} aria-hidden className="text-gold" />{contact.phone_display}</li>}
+              {wa && <li className="flex items-center gap-2"><MessageCircle size={15} aria-hidden className="text-gold" /><a className="hover:text-gold" href={wa} rel="noopener noreferrer">WhatsApp</a></li>}
+              {contact.address && <li className="flex items-start gap-2"><MapPin size={15} aria-hidden className="mt-0.5 shrink-0 text-gold" />{contact.address}</li>}
+            </ul>
+            {socials.length > 0 && (
+              <ul className="mt-5 flex gap-2">
+                {socials.map((k) => { const I = SOCIAL[k]; return (
+                  <li key={k}><a href={contact[k]} rel="noopener noreferrer" aria-label={`NEXA on ${k === 'x' ? 'X' : k}`} className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-warm-300 transition-colors hover:border-gold hover:bg-gold hover:text-navy"><I size={16} aria-hidden /></a></li>
+                ); })}
+              </ul>
+            )}
+          </div>
+          <FooterCol title="Services" links={core.slice(0, 7).map((s) => [s.name, `/services/${s.slug}`])} more={['All services', '/services']} />
+          <FooterCol title="Who we help" links={[['Accounting firms', '/who-we-help/accounting-firms'], ['Businesses', '/who-we-help/businesses'], ['Industries', '/industries'], ...seed.markets.map((m) => [m.name, `/markets/${m.path}`] as [string, string])]} />
+          <FooterCol title="Company" links={[['About', '/about'], ['Why NEXA', '/why-nexa'], ['Pricing', '/pricing'], ['Contact', '/contact'], ['Careers', '/careers'], ['Resources', '/resources'], ['FAQs', '/resources/faqs']]} />
         </div>
         <div className="border-t border-white/10">
-          <div className="container-x flex flex-col gap-2 py-6 text-xs text-warm-300 md:flex-row md:justify-between">
-            <p>{seed.AUDIT_EXCLUSION}</p>
-            <p><Link href="/privacy" className="underline">Privacy</Link> · <Link href="/terms" className="underline">Terms</Link> · © {new Date().getFullYear()} NEXA</p>
+          <div className="container-x flex flex-col gap-3 py-6 text-xs text-warm-300 md:flex-row md:items-center md:justify-between">
+            <p className="max-w-2xl">{seed.AUDIT_EXCLUSION}</p>
+            <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <Link href="/privacy" className="underline hover:text-gold">Privacy</Link>
+              <Link href="/terms" className="underline hover:text-gold">Terms</Link>
+              <span>© {new Date().getFullYear()} NEXA</span>
+              <a href="#main" className="inline-flex items-center gap-1 rounded-full border border-white/20 px-3 py-1 hover:border-gold hover:text-gold"><ArrowUp size={12} aria-hidden />Back to top</a>
+            </p>
           </div>
         </div>
       </footer>
       {wa && (
-        <a href={wa} aria-label="Chat on WhatsApp" className="fixed bottom-5 right-5 z-40 rounded-full bg-gold px-4 py-3 text-sm font-semibold text-navy shadow-card">WhatsApp</a>
+        <a href={wa} aria-label="Chat on WhatsApp" className="fixed bottom-5 right-5 z-40 inline-flex min-h-12 items-center gap-2 rounded-full bg-gold px-4 py-3 text-sm font-semibold text-navy shadow-card transition-transform hover:scale-105"><MessageCircle size={18} aria-hidden />WhatsApp</a>
       )}
     </>
   );
 }
 
-function FooterCol({ title, links }: { title: string; links: [string, string][] }) {
+function FooterCol({ title, links, more }: { title: string; links: [string, string][]; more?: [string, string] }) {
   return (
     <div>
-      <p className="text-sm font-semibold text-white">{title}</p>
-      <ul className="mt-3 space-y-2 text-sm text-warm-300">
+      <p className="text-sm font-semibold uppercase tracking-wide text-white">{title}</p>
+      <span aria-hidden className="mt-2 block h-0.5 w-8 rounded bg-gold" />
+      <ul className="mt-4 space-y-2 text-sm text-warm-300">
         {links.map(([l, h]) => <li key={h}><Link href={h} className="hover:text-gold">{l}</Link></li>)}
+        {more && <li><Link href={more[1]} className="arrow-link inline-flex items-center gap-1 font-semibold text-gold">{more[0]}<ArrowRight size={13} aria-hidden /></Link></li>}
       </ul>
     </div>
   );

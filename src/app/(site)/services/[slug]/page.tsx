@@ -1,6 +1,7 @@
+import PageHero from '@/components/PageHero';
+import { iconFor } from '@/components/icons';
 import Link from 'next/link';
 import { images } from '@/content/images';
-import Picture from '@/components/Picture';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { getServices, getRatesFor, formatPrice, seed } from '@/lib/data';
@@ -33,9 +34,9 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const related = [...new Set(items.flatMap((i) => i.related))].map((r) => all.find((s) => s.slug === r)).filter(Boolean);
 
   return (
+    <>
+      <PageHero title={title} eyebrow="Services" icon={iconFor.service(slug)} image={images.services[slug]} crumbs={[['Services', '/services']]}><Link href={quoteHref({ service: slug })} className="btn-gold">Request a quote</Link></PageHero>
     <div className="container-x py-14">
-      {images.services[slug] && <div className="mb-8"><Picture img={images.services[slug]} priority sizes="(min-width: 1024px) 1024px, 100vw" /></div>}
-      <h1 className="text-4xl">{title}</h1>
       <div className="mt-8 space-y-8">
         {await Promise.all(items.map(async (s) => {
           const rates = await getRatesFor(s.slug);
@@ -62,5 +63,6 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <ul className="mt-3 flex flex-wrap gap-3">{related.map((r) => <li key={r!.slug}><Link className="btn-outline" href={`/services/${r!.page}`}>{r!.name}</Link></li>)}</ul></section>
       )}
     </div>
+    </>
   );
 }

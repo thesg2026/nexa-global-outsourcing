@@ -1,10 +1,11 @@
+import PageHero from '@/components/PageHero';
+import { MapPin } from 'lucide-react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { seed, getMarketProfile } from '@/lib/data';
 import { quoteHref } from '@/lib/site';
 import { images } from '@/content/images';
-import Picture from '@/components/Picture';
 
 export const revalidate = 300;
 export const generateStaticParams = () => seed.markets.map((m) => ({ market: m.path }));
@@ -20,10 +21,9 @@ export default async function MarketPage({ params }: { params: Promise<{ market:
   if (!m) notFound();
   const prof = await getMarketProfile(m.slug);
   return (
+    <>
+      <PageHero title={`NEXA for ${m.name}`} intro={m.example} eyebrow="Market" icon={MapPin} image={images.markets[m.slug as 'au' | 'uk' | 'us']} crumbs={[['Markets', '/markets']]}><Link href={quoteHref({ market: m.slug })} className="btn-gold">Get a quote for {m.name}</Link></PageHero>
     <div className="container-x max-w-4xl py-14">
-      <div className="mb-8"><Picture img={images.markets[m.slug as 'au' | 'uk' | 'us']} priority sizes="(min-width: 896px) 896px, 100vw" /></div>
-      <h1 className="text-4xl">NEXA for {m.name}</h1>
-      <p className="mt-4 text-lg text-ink-soft">{m.example}</p>
       <section className="card mt-8">
         <h2 className="text-2xl">Your relationship team</h2>
         <p className="mt-2 text-ink-soft">A market relationship lead owns onboarding, scope changes, check-ins and escalations, and coordinates the delivery specialists.</p>
@@ -38,5 +38,6 @@ export default async function MarketPage({ params }: { params: Promise<{ market:
       </section>
       <Link href={quoteHref({ market: m.slug })} className="btn-gold mt-8">Request a quote for {m.name}</Link>
     </div>
+    </>
   );
 }

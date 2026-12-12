@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import PageHero from '@/components/PageHero';
+import { Tag } from 'lucide-react';
 import { images } from '@/content/images';
 import Picture from '@/components/Picture';
 import Reveal from '@/components/Reveal';
@@ -17,9 +19,9 @@ export default async function Pricing() {
     return r.length ? r.map(formatPrice).join('; ') : 'Custom quote';
   };
   return (
+    <>
+      <PageHero title="Pricing" intro="Amounts shown are in the currency stated beside each price. Taxes and third-party fees are noted on each rate. Where scope needs discovery, we quote after reviewing your records." eyebrow="Pricing" icon={Tag}></PageHero>
     <div className="container-x py-14">
-      <h1 className="text-4xl">Pricing</h1>
-      <p className="mt-3 max-w-2xl text-ink-soft">Amounts shown are in the currency stated beside each price. Taxes and third-party fees are noted on each rate. Where scope needs discovery, we quote after reviewing your records.</p>
 
       <h2 id="models" className="mt-12 text-2xl">Engagement models</h2>
       <div className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -52,5 +54,6 @@ export default async function Pricing() {
         </table>
       </div>
     </div>
+    </>
   );
 }
