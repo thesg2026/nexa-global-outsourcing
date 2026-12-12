@@ -11,7 +11,7 @@ export default async function AdminNav() {
   const sales = s.role !== 'recruiter' && s.role !== 'content_manager';
   const recruiting = s.role === 'super_admin' || s.role === 'recruiter' || (s.role === 'director' && s.can_access_recruiting);
   const items: [string, string][] = [['Dashboard', '/admin']];
-  if (sales) items.push(['Leads', '/admin/leads']);
+  if (sales) items.push(['Leads', '/admin/leads'], ['Messages', '/admin/messages']);
   if (recruiting) items.push(['Vacancies', '/admin/vacancies'], ['Applications', '/admin/applications']);
   if (editor) items.push(['Pages', '/admin/pages'], ['Services & pricing', '/admin/services'], ['Industries & markets', '/admin/industries'], ['Resources & proof', '/admin/resources'], ['FAQs', '/admin/faqs'], ['Media', '/admin/media'], ['Navigation', '/admin/navigation'], ['Redirects', '/admin/redirects'], ['Settings', '/admin/settings']);
   if (s.role === 'super_admin') items.push(['Users', '/admin/users'], ['Activity', '/admin/activity']);

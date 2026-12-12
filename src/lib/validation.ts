@@ -44,3 +44,29 @@ export const CV_MAX_BYTES = Number(process.env.CV_MAX_BYTES ?? 5 * 1024 * 1024);
 export function looksLikePdf(buf: Uint8Array) {
   return buf.length > 5 && buf[0] === 0x25 && buf[1] === 0x50 && buf[2] === 0x44 && buf[3] === 0x46 && buf[4] === 0x2d;
 }
+
+export const contactSchema = z.object({
+  submission_id: z.string().uuid(),
+  kind: z.enum(['message', 'callback']).default('message'),
+  name: z.string().trim().min(1).max(120),
+  email: z.string().trim().email().max(200),
+  phone: z.string().trim().max(40).optional(),
+  company: z.string().trim().max(160).optional(),
+  market: z.enum(['au', 'uk', 'us', 'other']).default('other'),
+  topic: z.string().trim().max(80).optional(),
+  preferred_time: z.string().trim().max(120).optional(),
+  message: z.string().trim().max(2000).optional(),
+  source_url: z.string().max(500).optional(),
+  consent: z.literal(true),
+  website: z.string().max(0).optional(), // honeypot
+  turnstile_token: z.string().optional(),
+}).refine((v) => v.kind === 'callback' ? !!v.phone : !!v.message, { message: 'Add a phone number for a callback, or a message', path: ['message'] });
+
+export const subscribeSchema = z.object({
+  email: z.string().trim().email().max(200),
+  market: z.enum(['au', 'uk', 'us', 'other']).default('other'),
+  source_url: z.string().max(500).optional(),
+  consent: z.literal(true),
+  website: z.string().max(0).optional(),
+  turnstile_token: z.string().optional(),
+});

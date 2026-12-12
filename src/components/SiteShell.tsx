@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowRight, ArrowUp, Mail, MapPin, Phone, MessageCircle, ShieldCheck, Linkedin, Facebook, Instagram, Twitter, Briefcase } from 'lucide-react';
 import Header from './Header';
+import SubscribeForm from './SubscribeForm';
 import { getServices, getContact, getNav, seed } from '@/lib/data';
 import { SITE, quoteHref } from '@/lib/site';
 import { images, type Img } from '@/content/images';
@@ -93,6 +94,7 @@ export default async function SiteShell({ children }: { children: React.ReactNod
               {wa && <li className="flex items-center gap-2"><MessageCircle size={15} aria-hidden className="text-gold" /><a className="hover:text-gold" href={wa} rel="noopener noreferrer">WhatsApp</a></li>}
               {contact.address && <li className="flex items-start gap-2"><MapPin size={15} aria-hidden className="mt-0.5 shrink-0 text-gold" />{contact.address}</li>}
             </ul>
+            <div className="mt-6 max-w-xs"><SubscribeForm /></div>
             {socials.length > 0 && (
               <ul className="mt-5 flex gap-2">
                 {socials.map((k) => { const I = SOCIAL[k]; return (

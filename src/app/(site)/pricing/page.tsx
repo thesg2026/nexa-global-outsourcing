@@ -39,8 +39,18 @@ export default async function Pricing() {
       </div>
 
       <h2 className="mt-14 text-2xl">Service price list</h2>
-      <div className="mt-4 overflow-x-auto rounded-card bg-white shadow-card">
-        <table className="w-full min-w-[40rem] text-left text-sm">
+      <ul className="mt-4 space-y-3 md:hidden">
+        {services.map((s) => (
+          <li key={s.slug} className="card">
+            <p className="font-semibold text-navy"><Link href={`/services/${s.page}${s.kind === 'workstream' ? '#' + s.slug : ''}`}>{s.name}</Link></p>
+            <p className="mt-1 text-sm text-ink-soft">{s.pricingBasis}</p>
+            <p className="mt-2 text-sm"><span className="font-semibold text-navy">Price: </span>{priceOf(s.slug)}</p>
+            <Link className="mt-2 inline-block text-sm font-semibold underline" href={quoteHref({ service: s.slug })}>Get a quote</Link>
+          </li>
+        ))}
+      </ul>
+      <div className="mt-4 hidden rounded-card bg-white shadow-card md:block">
+        <table className="w-full text-left text-sm">
           <caption className="sr-only">Service pricing basis and published prices</caption>
           <thead className="bg-navy text-white"><tr><th scope="col" className="p-3">Service</th><th scope="col" className="p-3">Pricing basis</th><th scope="col" className="p-3">Price</th><th scope="col" className="p-3"><span className="sr-only">Action</span></th></tr></thead>
           <tbody className="divide-y divide-warm-300">

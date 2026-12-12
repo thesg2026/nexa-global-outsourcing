@@ -10,6 +10,7 @@ import { images } from '@/content/images';
 import { FeatureGrid, Steps, ProofSection, ProblemSolver } from '@/components/sections';
 import { whyNexa, controls, afterEnquiry, problems } from '@/content/details';
 import ContactCards from '@/components/ContactCards';
+import ContactForm from '@/components/ContactForm';
 import TeamGallery from '@/components/TeamGallery';
 
 export const revalidate = 300;
@@ -35,7 +36,7 @@ export default async function StaticPage({ params }: { params: Promise<{ page: s
       {slug === 'about' && <ProblemSolver items={problems} />}
       {slug === 'about' && <FeatureGrid title="Why clients choose NEXA" items={whyNexa} />}
       {slug === 'why-nexa' && <FeatureGrid title="What you can expect" items={controls} cols={4} />}
-      {slug === 'contact' && <ContactCards />}
+      {slug === 'contact' && (<div className="mt-8 grid gap-8 lg:grid-cols-[1fr_1.2fr]"><div><ContactCards /></div><ContactForm /></div>)}
       {slug === 'contact' && <Steps title="What happens after you enquire" items={afterEnquiry} />}
     </div>
     </>

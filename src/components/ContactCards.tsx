@@ -14,7 +14,7 @@ export default async function ContactCards() {
   ].filter(Boolean) as { icon: typeof Mail; label: string; value: string; href?: string }[];
   if (!items.length) return <p className="mt-8 rounded-card bg-gold-100 p-4 text-sm text-ink-soft">Contact details appear here once NEXA publishes them in settings. Until then, please use the quote form.</p>;
   return (
-    <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+    <ul className="grid gap-4">
       {items.map((i) => (
         <li key={i.label} className="card lift group flex items-start gap-4">
           <IconTile icon={i.icon} />
