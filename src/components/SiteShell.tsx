@@ -16,7 +16,7 @@ export default async function SiteShell({ children }: { children: React.ReactNod
   const nav = await getNav();
   const base: React.ComponentProps<typeof Header>['groups'] = [
     { label: 'Services', icon: 'services', href: '/services', columns: [
-      { title: 'Core services', kind: 'service', items: core.map((s) => ({ label: s.name, href: `/services/${s.slug}` })) },
+      { title: 'Core services', kind: 'service', wide: true, items: core.map((s) => ({ label: s.name, href: `/services/${s.slug}`, desc: s.summary })) },
       { title: 'Specialist workstreams', kind: 'service', items: [...pages].map(([slug, label]) => ({ label, href: `/services/${slug}` })) },
     ] },
     { label: 'Who We Help', icon: 'who', href: '/who-we-help/accounting-firms', columns: [
