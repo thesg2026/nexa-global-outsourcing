@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight, Factory, Globe, Layers, Building2, Calculator, ClipboardCheck, KeyRound, Search, ShieldCheck, Workflow, MapPin } from 'lucide-react';
+import { ArrowRight, Banknote, Cog, FileText, LineChart, Factory, Globe, Layers, Building2, Calculator, ClipboardCheck, KeyRound, Search, ShieldCheck, Workflow, MapPin } from 'lucide-react';
 import { getServices, seed } from '@/lib/data';
 import { SITE, quoteHref } from '@/lib/site';
 import { loadPage } from '@/lib/pages';
@@ -11,6 +11,8 @@ import { proof } from '@/content/proof';
 import { BadgeCheck } from 'lucide-react';
 import { FeatureGrid, ProblemSolver, Split, ProofSection, SoftwareSection } from '@/components/sections';
 import { whyNexa, problems, faqGroups } from '@/content/details';
+import CountUp from '@/components/CountUp';
+import { softwares } from '@/content/softwares';
 import IndustryExplorer from '@/components/IndustryExplorer';
 import HeroSlideshow from '@/components/HeroSlideshow';
 import TeamGallery from '@/components/TeamGallery';
@@ -27,6 +29,13 @@ const steps = [
 export default async function Home() {
   const core = (await getServices()).filter((s) => s.kind === 'core').slice(0, 8);
   const home = await loadPage('home');
+  const yearsServing = new Date().getFullYear() - 2020;
+  const stats = [
+    { icon: Layers, n: seed.services.length, label: 'Services' },
+    { icon: Factory, n: seed.industries.length, label: 'Industries' },
+    { icon: Globe, n: seed.markets.length, label: 'Markets' },
+    { icon: Cog, n: softwares.length, label: 'Software platforms' },
+  ];
   const slides = images.heroSlides.filter((x): x is NonNullable<typeof x> => !!x);
   const headline = home?.blocks.find((b) => b.type === 'heading');
   const sub = home?.blocks.find((b) => b.type === 'paragraph');
@@ -34,12 +43,9 @@ export default async function Home() {
   return (
     <>
       <HeroSlideshow slides={slides} className="flex min-h-[min(calc(100svh-4rem),58rem)] items-center md:min-h-[min(calc(100svh-6.25rem),58rem)]">
-        <div className="container-x relative w-full py-12 sm:py-14 lg:py-10">
+        <div className="container-x relative grid w-full items-center gap-10 py-12 sm:py-14 lg:grid-cols-[1.35fr_1fr] lg:py-12">
           <div className="max-w-3xl">
-            <p className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-navy/40 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-gold backdrop-blur">
-              <ShieldCheck size={14} aria-hidden /> {SITE.historyLine}
-            </p>
-            <h1 className="mt-5 font-serif text-[clamp(2rem,5.5vw,4rem)] leading-tight !text-white">
+            <h1 className="font-serif text-[clamp(2rem,5.5vw,4rem)] leading-tight !text-white">
               {headline?.type === 'heading' ? headline.text : 'One Outsourcing Partner for Your Entire Finance Operation'}
             </h1>
             <p className="mt-5 max-w-2xl text-lg text-warm-300 md:text-xl">{sub?.type === 'paragraph' ? sub.text : ''}</p>
@@ -50,19 +56,24 @@ export default async function Home() {
             <p className="mt-6 inline-flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-medium text-white">
               {proof.credentials.slice(0, 2).map((c) => (<span key={c.title} className="inline-flex items-center gap-1.5"><BadgeCheck size={16} aria-hidden className="text-gold" />{c.title}</span>))}
             </p>
-            <ul className="mt-10 grid max-w-xl grid-cols-3 gap-3 text-white">
-              {[[Layers, seed.services.length, 'services'], [Factory, seed.industries.length, 'industries'], [Globe, seed.markets.length, 'markets']].map(([I, n, l]) => {
-                const Icon = I as typeof Layers;
-                return (
-                  <li key={l as string} className="rounded-xl border border-white/15 bg-navy/50 p-3 backdrop-blur">
-                    <Icon size={18} aria-hidden className="text-gold" />
-                    <p className="mt-1 font-serif text-2xl">{n as number}</p>
-                    <p className="text-xs uppercase tracking-wide text-warm-300">{l as string}</p>
-                  </li>
-                );
-              })}
-            </ul>
           </div>
+          <aside aria-label="NEXA at a glance" className="w-full max-w-md justify-self-center rounded-2xl border border-white/20 bg-navy/60 p-6 text-white shadow-card backdrop-blur-md lg:justify-self-end">
+            <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-gold"><ShieldCheck size={14} aria-hidden />{SITE.historyLine}</p>
+            <p className="mt-3 font-serif text-6xl leading-none text-white"><CountUp to={yearsServing} suffix="+" /><span className="ml-2 align-middle text-base font-sans text-warm-300">years</span></p>
+            <p className="mt-1 text-sm text-warm-300">Outsourced accounting and finance, from Nepal to Australia, the UK and the US.</p>
+            <ul className="mt-5 grid grid-cols-2 gap-3 border-t border-white/15 pt-5">
+              {stats.map(({ icon: Icon, n, label }) => (
+                <li key={label} className="rounded-xl bg-white/5 p-3">
+                  <Icon size={16} aria-hidden className="text-gold" />
+                  <p className="mt-1 font-serif text-3xl"><CountUp to={n} /></p>
+                  <p className="text-[11px] uppercase tracking-wide text-warm-300">{label}</p>
+                </li>
+              ))}
+              {proof.stats.slice(0, 2).map((st) => (
+                <li key={st.label} className="rounded-xl bg-gold/15 p-3"><BadgeCheck size={16} aria-hidden className="text-gold" /><p className="mt-1 font-serif text-3xl">{st.value}</p><p className="text-[11px] uppercase tracking-wide text-warm-300">{st.label}</p></li>
+              ))}
+            </ul>
+          </aside>
         </div>
       </HeroSlideshow>
 
@@ -80,6 +91,21 @@ export default async function Home() {
               <p className="mt-2 text-ink-soft">Recurring bookkeeping and finance operations with one accountable team.</p></div></div>
           <div className="mt-5 flex flex-wrap gap-3"><Link className="btn-gold" href="/who-we-help/businesses">See outsourced finance</Link><Link className="btn-outline" href="/pricing#models">Compare models</Link></div>
         </Reveal>
+      </section>
+
+      <section className="container-x mt-12 md:mt-14" aria-labelledby="models-h">
+        <Reveal className="max-w-2xl"><h2 id="models-h" className="text-3xl">Ways to work with NEXA</h2><span aria-hidden className="mt-3 block h-1 w-12 rounded bg-gold" /><p className="mt-3 text-ink-soft">Choose the engagement that fits. Each is scoped and quoted for you.</p></Reveal>
+        <ul className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {seed.engagementModels.map((m, n) => (
+            <Reveal as="li" key={m.slug} delay={(n % 3) * 80} className="card lift group flex flex-col">
+              <IconTile icon={iconFor.model(m.slug)} />
+              <h3 className="mt-4 text-lg">{m.name}</h3>
+              <p className="mt-2 flex-1 text-sm text-ink-soft">{m.buys}</p>
+              <p className="mt-3 text-xs text-ink-soft"><span className="font-semibold text-navy">Priced:</span> {m.price}</p>
+              <Link href={quoteHref({ plan: m.slug })} className="arrow-link mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-navy underline">Get a quote <ArrowRight size={14} aria-hidden /></Link>
+            </Reveal>
+          ))}
+        </ul>
       </section>
 
       <div className="container-x"><ProblemSolver items={problems} /></div>
@@ -114,6 +140,18 @@ export default async function Home() {
                 <p className="mt-2 text-sm text-ink-soft">{text}</p>
               </Reveal>
             ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="mt-12 bg-navy-50 py-10 md:mt-14" aria-labelledby="rhythm-h">
+        <div className="container-x">
+          <Reveal className="max-w-2xl"><h2 id="rhythm-h" className="text-3xl">A typical monthly rhythm</h2><span aria-hidden className="mt-3 block h-1 w-12 rounded bg-gold" /><p className="mt-3 text-ink-soft">Exact dates and deliverables are set in your scope. This is the pattern most engagements follow.</p></Reveal>
+          <ol className="mt-6 grid gap-4 md:grid-cols-4">
+            {[[FileText, 'During the month', 'Transactions are coded, bills and invoices processed, and queries sent to you in one list.'], [Banknote, 'Before month-end', 'Bank and card accounts are reconciled and outstanding items are chased.'], [ClipboardCheck, 'Month-end close', 'Accruals, adjustments and checks run to the agreed checklist, then a reviewer signs off the work.'], [LineChart, 'Reporting and handoff', 'You receive your reports and a documented handoff, with a short check-in with your relationship lead.']].map(([I, t, d], n) => {
+              const Icon = I as typeof FileText;
+              return <Reveal as="li" key={t as string} delay={n * 100} className="card"><IconTile icon={Icon} /><h3 className="mt-4 text-lg">{t as string}</h3><p className="mt-2 text-sm text-ink-soft">{d as string}</p></Reveal>;
+            })}
           </ol>
         </div>
       </section>

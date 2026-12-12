@@ -158,6 +158,31 @@ export const faqGroups: { title: string; items: { q: string; a: string }[] }[] =
     { q: 'Will you contact our clients directly?', a: 'Only if your firm wants that. By default your firm remains the point of contact.' },
     { q: 'Can you provide dedicated capacity?', a: 'Yes. A named person or team can be assigned with agreed hours, role, oversight and backup coverage.' },
   ] },
+  { title: 'Data, access and confidentiality', items: [
+    { q: 'How do you access our systems?', a: 'You grant access to your own platforms with the permissions needed for the agreed scope. You can review and remove access at any time.' },
+    { q: 'Do you keep copies of our data?', a: 'Work happens inside your platforms. How any working files are handled, and for how long, is set out in your engagement terms.' },
+    { q: 'Will you sign a confidentiality agreement?', a: 'Confidentiality terms are part of the engagement agreement. If your firm has its own NDA, send it with your enquiry.' },
+    { q: 'What happens to access when the engagement ends?', a: 'You remove NEXA’s access, and we complete a documented handoff so your team or adviser can continue without gaps.' },
+    { q: 'Should I send financial records through the website forms?', a: 'No. The forms are for enquiries only. Records are shared later through your own platforms once scope is agreed.' },
+  ] },
+  { title: 'Reporting and month-end', items: [
+    { q: 'What reports will I receive?', a: 'Reports depend on your scope, for example management accounts, aged payables and receivables, cash-flow views and KPI dashboards. We agree the pack and the dates at onboarding.' },
+    { q: 'How does month-end close work?', a: 'We work through an agreed checklist: reconciliations, accruals and prepayments, review, then a documented handoff. Close dates are set in your scope.' },
+    { q: 'Can you prepare board or investor reporting?', a: 'Yes. Board and investor reporting is a specialist workstream, built from your reviewed numbers and agreed formats.' },
+    { q: 'Can you support audit readiness?', a: 'Yes. We prepare schedules and coordinate queries for your external auditor. NEXA does not perform the audit.' },
+  ] },
+  { title: 'Industries and sizes', items: [
+    { q: 'Do you work with start-ups and small businesses?', a: 'Yes. Start-ups and SMEs are one of the sectors we support, and a small scope is a good place to begin.' },
+    { q: 'Do you support businesses with multiple locations or entities?', a: 'Yes. Franchises, multi-location groups and multi-entity structures are supported, with consistent processes across the group.' },
+    { q: 'Do you have experience in my industry?', a: 'See our industries page for the sectors we support and the finance work involved. If yours is not listed, ask us and we will confirm.' },
+    { q: 'Do you work with non-profits and grant-funded organisations?', a: 'Yes. Grant, fund and impact reporting is a specialist workstream alongside everyday bookkeeping.' },
+  ] },
+  { title: 'Your team and communication', items: [
+    { q: 'Where is the team based?', a: 'Delivery teams work from Nepal. Your relationship lead works with you in your market and time zone.' },
+    { q: 'How do we communicate?', a: 'Channels, check-in frequency and escalation steps are agreed at onboarding and recorded in your scope.' },
+    { q: 'Can we speak to someone before we commit?', a: 'Yes. Use the contact form to request a callback, or ask for a discovery call in your quote request.' },
+    { q: 'What if something goes wrong or I am unhappy with the work?', a: 'Raise it with your relationship lead. Issues are escalated and resolved through the review step, and corrected work goes back through review before handoff.' },
+  ] },
   { title: 'Compliance and limits', items: [
     { q: 'Do you perform statutory audits?', a: 'No. NEXA does not provide statutory audit services. We support audit readiness by preparing schedules and coordinating queries for your external auditor.' },
     { q: 'Are you a registered tax agent or licensed auditor?', a: 'NEXA provides outsourced accounting and finance operations. Registered advice, filing and audit sign-off remain with the appropriate licensed professional.' },
