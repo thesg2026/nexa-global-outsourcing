@@ -3,6 +3,10 @@ import Image from 'next/image';
 import { ArrowRight, ArrowUp, Mail, MapPin, Phone, MessageCircle, ShieldCheck, Linkedin, Facebook, Instagram, Twitter, Briefcase } from 'lucide-react';
 import Header from './Header';
 import SubscribeForm from './SubscribeForm';
+import ChatWidget from './ChatWidget';
+import { socialAsset } from '@/lib/social';
+import { getFaqs } from '@/lib/resources';
+import { faqGroups } from '@/content/details';
 import { getServices, getContact, getNav, seed } from '@/lib/data';
 import { SITE, quoteHref } from '@/lib/site';
 import { images, type Img } from '@/content/images';
@@ -48,6 +52,8 @@ export default async function SiteShell({ children }: { children: React.ReactNod
     .map((g) => ({ ...g, feature: features[g.label], label: o[g.label]?.label || g.label, href: o[g.label]?.href || g.href }));
 
   const contact = await getContact();
+  const dbFaqs = await getFaqs();
+  const chatFaqs = dbFaqs.length ? dbFaqs.map((f) => ({ q: f.question, a: f.answer, group: f.scope === 'global' ? 'General' : String(f.scope) })) : faqGroups.flatMap((g) => g.items.map((i) => ({ ...i, group: g.title })));
   const wa = contact.whatsapp ? `https://wa.me/${contact.whatsapp.replace(/\D/g, '')}` : null;
   const socials = (['linkedin', 'facebook', 'instagram', 'x'] as const).filter((k) => contact[k]);
   const SOCIAL = { linkedin: Linkedin, facebook: Facebook, instagram: Instagram, x: Twitter } as const;
@@ -91,14 +97,16 @@ export default async function SiteShell({ children }: { children: React.ReactNod
             <ul className="mt-5 space-y-2 text-sm text-warm-300">
               {contact.email && <li className="flex items-center gap-2"><Mail size={15} aria-hidden className="text-gold" /><a className="hover:text-gold" href={`mailto:${contact.email}`}>{contact.email}</a></li>}
               {contact.phone_display && <li className="flex items-center gap-2"><Phone size={15} aria-hidden className="text-gold" />{contact.phone_display}</li>}
-              {wa && <li className="flex items-center gap-2"><MessageCircle size={15} aria-hidden className="text-gold" /><a className="hover:text-gold" href={wa} rel="noopener noreferrer">WhatsApp</a></li>}
+              {wa && <li className="flex items-center gap-2">{socialAsset('whatsapp') ? <Image src={socialAsset('whatsapp')!} alt="" width={15} height={15} className="h-[15px] w-[15px]" /> : <MessageCircle size={15} aria-hidden className="text-gold" />}<a className="hover:text-gold" href={wa} rel="noopener noreferrer">WhatsApp</a></li>}
               {contact.address && <li className="flex items-start gap-2"><MapPin size={15} aria-hidden className="mt-0.5 shrink-0 text-gold" />{contact.address}</li>}
             </ul>
             <div className="mt-6 max-w-xs"><SubscribeForm /></div>
             {socials.length > 0 && (
               <ul className="mt-5 flex gap-2">
-                {socials.map((k) => { const I = SOCIAL[k]; return (
-                  <li key={k}><a href={contact[k]} rel="noopener noreferrer" aria-label={`NEXA on ${k === 'x' ? 'X' : k}`} className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-warm-300 transition-colors hover:border-gold hover:bg-gold hover:text-navy"><I size={16} aria-hidden /></a></li>
+                {socials.map((k) => { const I = SOCIAL[k]; const asset = socialAsset(k); const label = k === 'x' ? 'X' : k[0].toUpperCase() + k.slice(1); return (
+                  <li key={k}><a href={contact[k]} rel="noopener noreferrer" target="_blank" aria-label={`NEXA on ${label}`} className="inline-flex h-11 w-11 items-center justify-center overflow-hidden rounded-full border border-white/20 bg-white/5 text-warm-300 transition-transform hover:scale-110 hover:border-gold">
+                    {asset ? <Image src={asset} alt="" width={44} height={44} className="h-full w-full object-contain" /> : <I size={18} aria-hidden />}
+                  </a></li>
                 ); })}
               </ul>
             )}
@@ -120,8 +128,11 @@ export default async function SiteShell({ children }: { children: React.ReactNod
         </div>
       </footer>
       {wa && (
-        <a href={wa} aria-label="Chat on WhatsApp" className="fixed bottom-5 right-5 z-40 inline-flex min-h-12 items-center gap-2 rounded-full bg-gold px-4 py-3 text-sm font-semibold text-navy shadow-card transition-transform hover:scale-105"><MessageCircle size={18} aria-hidden />WhatsApp</a>
+        <a href={wa} target="_blank" rel="noopener noreferrer" aria-label="Chat with NEXA on WhatsApp" className="fixed bottom-[4.75rem] right-3 z-40 inline-flex h-14 w-14 items-center justify-center overflow-hidden rounded-full bg-[#25D366] text-white shadow-card transition-transform hover:scale-105 sm:right-5">
+          {socialAsset('whatsapp') ? <Image src={socialAsset('whatsapp')!} alt="" width={56} height={56} className="h-full w-full object-contain" /> : <MessageCircle size={26} aria-hidden />}
+        </a>
       )}
+      <ChatWidget faqs={chatFaqs} whatsapp={wa} waIcon={socialAsset('whatsapp')} email={contact.email ?? null} />
     </>
   );
 }
