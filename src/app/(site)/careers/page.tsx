@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import { images } from '@/content/images';
+import Picture from '@/components/Picture';
 import type { Metadata } from 'next';
 import { getVacancies, vacancyOpen } from '@/lib/data';
 
@@ -9,6 +11,7 @@ export default async function Careers() {
   const open = (await getVacancies()).filter((v) => vacancyOpen(v)).slice(0, 3);
   return (
     <div className="container-x max-w-4xl py-14">
+      <div className="mb-8"><Picture img={images.careers} priority sizes="(min-width: 1024px) 1024px, 100vw" /></div>
       <h1 className="text-4xl">Careers at NEXA</h1>
       <p className="mt-4 text-ink-soft">Life at NEXA, learning and progression, working arrangements and hiring steps will be described here from facts NEXA approves.</p>
       <h2 className="mt-10 text-2xl">Featured roles</h2>

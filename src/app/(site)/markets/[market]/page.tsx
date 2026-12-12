@@ -3,6 +3,8 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { seed, getMarketProfile } from '@/lib/data';
 import { quoteHref } from '@/lib/site';
+import { images } from '@/content/images';
+import Picture from '@/components/Picture';
 
 export const revalidate = 300;
 export const generateStaticParams = () => seed.markets.map((m) => ({ market: m.path }));
@@ -19,6 +21,7 @@ export default async function MarketPage({ params }: { params: Promise<{ market:
   const prof = await getMarketProfile(m.slug);
   return (
     <div className="container-x max-w-4xl py-14">
+      <div className="mb-8"><Picture img={images.markets[m.slug as 'au' | 'uk' | 'us']} priority sizes="(min-width: 896px) 896px, 100vw" /></div>
       <h1 className="text-4xl">NEXA for {m.name}</h1>
       <p className="mt-4 text-lg text-ink-soft">{m.example}</p>
       <section className="card mt-8">

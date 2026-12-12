@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import Reveal from '@/components/Reveal';
+import { iconFor, IconTile } from '@/components/icons';
 import type { Metadata } from 'next';
 import { getServices, seed } from '@/lib/data';
 
@@ -16,14 +18,14 @@ export default async function Services() {
       <h2 className="mt-12 text-2xl">Core services</h2>
       <ul className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {all.filter((s) => s.kind === 'core').map((s) => (
-          <li key={s.slug} className="card"><h3 className="text-lg"><Link href={`/services/${s.slug}`}>{s.name}</Link></h3><p className="mt-2 text-sm text-ink-soft">{s.summary}</p></li>
+          <Reveal as="li" key={s.slug} className="card lift group"><IconTile icon={iconFor.service(s.slug)} /><h3 className="mt-3 text-lg"><Link href={`/services/${s.slug}`}>{s.name}</Link></h3><p className="mt-2 text-sm text-ink-soft">{s.summary}</p></Reveal>
         ))}
       </ul>
       <h2 className="mt-12 text-2xl">Specialist workstreams</h2>
       <ul className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {[...pages].map(([slug, list]) => (
-          <li key={slug} className="card"><h3 className="text-lg"><Link href={`/services/${slug}`}>{seed.workstreamPages[slug] ?? slug}</Link></h3>
-            <p className="mt-2 text-sm text-ink-soft">{list.map((s) => s.name).join(' · ')}</p></li>
+          <Reveal as="li" key={slug} className="card lift group"><IconTile icon={iconFor.service(slug)} /><h3 className="mt-3 text-lg"><Link href={`/services/${slug}`}>{seed.workstreamPages[slug] ?? slug}</Link></h3>
+            <p className="mt-2 text-sm text-ink-soft">{list.map((s) => s.name).join(' · ')}</p></Reveal>
         ))}
       </ul>
     </div>

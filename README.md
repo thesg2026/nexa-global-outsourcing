@@ -51,3 +51,9 @@ This code was written without being able to install dependencies, so it has **no
 - Anonymous column grants hide recruiter, alert emails and routing emails on `vacancies` and `markets`.
 - CVs live in a private bucket and are opened only through a 60-second signed URL after an RLS check, and the access is audit-logged.
 - Publishing is guarded by a database trigger, so direct API calls cannot bypass the publish permission.
+
+## Images, icons and motion
+
+- Icons come from `lucide-react` (see `src/components/icons.tsx` for the service, industry and model maps).
+- Photos live in `public/images/` and are declared in `src/content/images.ts`. A slot set to `null` shows an illustration or icon instead. Full instructions and licensing rules: `public/images/README.md`.
+- Motion is CSS-only and switches off for visitors who prefer reduced motion.

@@ -19,3 +19,29 @@
   .input { @apply min-h-11 w-full rounded-lg border border-warm-300 bg-white px-3 py-2 text-sm; }
   .label { @apply mb-1 block text-sm font-medium text-navy; }
 }
+
+/* ---------- motion and visuals ---------- */
+@layer components {
+  .lift { @apply transition duration-200 ease-out; }
+  .lift:hover { transform: translateY(-3px); box-shadow: 0 2px 4px rgba(11,31,59,.06), 0 16px 32px -14px rgba(11,31,59,.28); }
+  .dots { background-image: radial-gradient(rgba(250,247,240,.16) 1.2px, transparent 1.2px); background-size: 22px 22px; }
+  .arrow-link svg { transition: transform .18s ease-out; }
+  .arrow-link:hover svg { transform: translateX(4px); }
+}
+
+/* Scroll reveal: hidden only when JS is running and motion is allowed, so nothing is ever stuck invisible. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease-out, transform .6s ease-out; }
+  .js .reveal.in { opacity: 1; transform: none; }
+
+  .hv-bar { transform-box: fill-box; transform-origin: bottom; animation: hv-grow .8s cubic-bezier(.2,.8,.2,1) both; }
+  .hv-line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: hv-draw 1.6s .5s ease-out forwards; }
+  .hv-dot { opacity: 0; animation: hv-pop .4s 2s ease-out forwards; }
+  .hv-float { animation: hv-bob 6s ease-in-out infinite; }
+  .hv-float-2 { animation-delay: -2s; animation-duration: 7s; }
+  .hv-float-3 { animation-delay: -4s; animation-duration: 8s; }
+}
+@keyframes hv-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes hv-draw { to { stroke-dashoffset: 0; } }
+@keyframes hv-pop { from { opacity: 0; } to { opacity: 1; } }
+@keyframes hv-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }

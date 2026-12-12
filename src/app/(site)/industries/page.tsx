@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import Reveal from '@/components/Reveal';
+import { iconFor, IconTile } from '@/components/icons';
 import type { Metadata } from 'next';
 import { seed } from '@/lib/data';
 
@@ -14,7 +16,7 @@ export default function Industries() {
           <h2 className="text-2xl">{title}</h2>
           <ul className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {seed.industries.filter((i) => i.group === g).map((i) => (
-              <li key={i.slug} className="card"><h3 className="text-lg"><Link href={`/industries/${i.slug}`}>{i.name}</Link></h3><p className="mt-2 text-sm text-ink-soft">{i.work}</p></li>
+              <Reveal as="li" key={i.slug} className="card lift group"><IconTile icon={iconFor.industry(i.slug)} /><h3 className="mt-3 text-lg"><Link href={`/industries/${i.slug}`}>{i.name}</Link></h3><p className="mt-2 text-sm text-ink-soft">{i.work}</p></Reveal>
             ))}
           </ul>
         </section>

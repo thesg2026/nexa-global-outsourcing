@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import Reveal from '@/components/Reveal';
+import { iconFor, IconTile } from '@/components/icons';
 import type { Metadata } from 'next';
 import { getServices, getRates, formatPrice, seed } from '@/lib/data';
 import { quoteHref } from '@/lib/site';
@@ -20,12 +22,13 @@ export default async function Pricing() {
       <h2 id="models" className="mt-12 text-2xl">Engagement models</h2>
       <div className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {seed.engagementModels.map((m) => (
-          <div key={m.slug} className="card">
-            <h3 className="text-lg">{m.name}</h3>
+          <Reveal key={m.slug} className="card lift group">
+            <IconTile icon={iconFor.model(m.slug)} />
+            <h3 className="mt-3 text-lg">{m.name}</h3>
             <p className="mt-2 text-sm text-ink-soft">{m.buys}</p>
             <p className="mt-3 text-sm"><span className="font-semibold text-navy">Pricing: </span>{m.price}</p>
             <Link href={quoteHref({ plan: m.slug })} className="btn-outline mt-4">Get a quote</Link>
-          </div>
+          </Reveal>
         ))}
       </div>
 
