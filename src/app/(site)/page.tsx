@@ -60,29 +60,32 @@ export default async function Home() {
               {proof.credentials.slice(0, 2).map((c) => (<span key={c.title} className="inline-flex items-center gap-1.5"><BadgeCheck size={16} aria-hidden className="text-gold" />{c.title}</span>))}
             </p>
           </div>
-          <aside aria-label="NEXA at a glance" className="w-full max-w-md justify-self-center overflow-hidden rounded-3xl border border-white/20 bg-navy/70 text-white shadow-card backdrop-blur-md lg:justify-self-end">
-            <div className="bg-gradient-to-br from-gold to-gold-600 px-6 py-5 text-navy">
-              <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest"><ShieldCheck size={14} aria-hidden />{SITE.historyLine}</p>
-              <div className="mt-2 flex items-end justify-between gap-4">
-                <p className="font-serif text-6xl leading-none sm:text-7xl">2020</p>
-                <p className="pb-1 text-right"><span className="block font-serif text-3xl leading-none"><CountUp to={yearsServing} suffix="+" /></span><span className="text-[11px] font-bold uppercase tracking-wide">years of service</span></p>
+          <aside aria-label="NEXA at a glance" className="w-full max-w-md justify-self-center overflow-hidden rounded-2xl border border-white/15 bg-navy/55 text-white backdrop-blur-md lg:justify-self-end">
+            <div className="px-6 pb-5 pt-6">
+              <p className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold/90"><ShieldCheck size={14} aria-hidden />{SITE.historyLine}</p>
+              <div className="mt-3 flex items-end justify-between gap-4">
+                <p className="font-serif text-6xl leading-none text-white sm:text-7xl">2020</p>
+                <p className="pb-1 text-right text-white/90"><span className="block font-serif text-3xl leading-none"><CountUp to={yearsServing} suffix="+" /></span><span className="text-[11px] uppercase tracking-wider text-white/60">years of service</span></p>
               </div>
+              <span aria-hidden className="mt-5 block h-px w-full bg-gradient-to-r from-gold/60 via-white/10 to-transparent" />
             </div>
-            <ul className="grid grid-cols-2 divide-x divide-y divide-white/10 border-b border-white/10">
+            <ul className="grid grid-cols-2 gap-px bg-white/10">
               {stats.map(({ icon: Icon, n, label }) => (
-                <li key={label} className="flex items-center gap-3 p-4">
-                  <span aria-hidden className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gold/15 text-gold"><Icon size={18} /></span>
-                  <span><span className="block font-serif text-3xl leading-none"><CountUp to={n} /></span><span className="mt-1 block text-[11px] uppercase tracking-wide text-warm-300">{label}</span></span>
+                <li key={label} className="bg-navy/40 px-5 py-4">
+                  <Icon size={16} aria-hidden className="text-white/50" />
+                  <p className="mt-2 font-serif text-3xl leading-none text-white"><CountUp to={n} /></p>
+                  <p className="mt-1.5 text-[11px] uppercase tracking-wider text-white/60">{label}</p>
                 </li>
               ))}
               {proof.stats.slice(0, 2).map((st) => (
-                <li key={st.label} className="flex items-center gap-3 bg-gold/10 p-4">
-                  <span aria-hidden className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gold/20 text-gold"><BadgeCheck size={18} /></span>
-                  <span><span className="block font-serif text-3xl leading-none">{st.value}</span><span className="mt-1 block text-[11px] uppercase tracking-wide text-warm-300">{st.label}</span></span>
+                <li key={st.label} className="bg-navy/40 px-5 py-4">
+                  <BadgeCheck size={16} aria-hidden className="text-gold/80" />
+                  <p className="mt-2 font-serif text-3xl leading-none text-white">{st.value}</p>
+                  <p className="mt-1.5 text-[11px] uppercase tracking-wider text-white/60">{st.label}</p>
                 </li>
               ))}
             </ul>
-            <p className="px-6 py-4 text-xs text-warm-300">Outsourced accounting and finance, delivered from Nepal to Australia, the UK and the US.</p>
+            <p className="px-6 py-4 text-xs leading-relaxed text-white/60">Outsourced accounting and finance, delivered from Nepal to Australia, the UK and the US.</p>
           </aside>
         </div>
       </HeroSlideshow>
