@@ -15,7 +15,7 @@ export default async function Resources() {
   return (
     <>
       <PageHero title="Resources" intro="Guides and answers from NEXA for finance teams and accounting firms." eyebrow="Resources" icon={BookOpen} image={images.resources}><Link href="/resources/faqs" className="btn-gold">Frequently asked questions</Link></PageHero>
-    <div className="container-x py-14">
+    <div className="container-x py-9 md:py-10">
       {all.length === 0 && <p className="mt-8 text-ink-soft">Resources are being prepared and will appear here once published.</p>}
       {sections.map(([kind, title]) => {
         const list = all.filter((r) => r.kind === kind);

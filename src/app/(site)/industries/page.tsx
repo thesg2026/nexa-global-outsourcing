@@ -14,9 +14,9 @@ export default function Industries() {
   return (
     <>
       <PageHero title="Industries" intro="Each sector page starts from the finance work involved. A sector is presented as a capability once NEXA confirms delivery scope." eyebrow="Industries" icon={Factory}></PageHero>
-    <div className="container-x py-14">
+    <div className="container-x py-9 md:py-10">
       {Object.entries(seed.industryGroups).map(([g, title]) => (
-        <section key={g} className="mt-10">
+        <section key={g} className="mt-10 first:mt-0">
           <h2 className="text-2xl">{title}</h2>
           <ul className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {seed.industries.filter((i) => i.group === g).map((i) => (

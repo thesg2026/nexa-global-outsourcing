@@ -17,7 +17,7 @@ export default function PageHero({ title, intro, eyebrow, icon: Icon, image, cru
           <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/85 to-navy/50" />
         </div>
       )}
-      <div className="container-x py-12 md:py-16">
+      <div className="container-x py-8 md:py-12">
         {crumbs.length > 0 && (
           <nav aria-label="Breadcrumb" className="mb-4 text-xs text-warm-300">
             <ol className="flex flex-wrap items-center gap-1">

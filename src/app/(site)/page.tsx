@@ -33,7 +33,7 @@ export default async function Home() {
   return (
     <>
       <HeroSlideshow slides={slides} className="flex min-h-[min(calc(100svh-4rem),58rem)] items-center md:min-h-[min(calc(100svh-6.25rem),58rem)]">
-        <div className="container-x relative w-full py-16 sm:py-20 lg:py-24">
+        <div className="container-x relative w-full py-12 sm:py-14 lg:py-10">
           <div className="max-w-3xl">
             <p className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-navy/40 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-gold backdrop-blur">
               <ShieldCheck size={14} aria-hidden /> {SITE.historyLine}
@@ -65,7 +65,7 @@ export default async function Home() {
         </div>
       </HeroSlideshow>
 
-      <section className="container-x mt-16 grid gap-6 md:grid-cols-2" aria-labelledby="paths">
+      <section className="container-x mt-10 md:mt-12 grid gap-6 md:grid-cols-2" aria-labelledby="paths">
         <h2 id="paths" className="sr-only">Choose your path</h2>
         <Reveal className="card lift group">
           <div className="flex items-start gap-4"><IconTile icon={Calculator} />
@@ -85,7 +85,7 @@ export default async function Home() {
 
       <div className="container-x"><FeatureGrid title="Why NEXA" intro="One accountable team, a review step before handoff, and clear roles for you and for us." items={whyNexa} /></div>
 
-      <section className="container-x mt-20">
+      <section className="container-x mt-12 md:mt-14">
         <Reveal><h2 className="text-3xl">Core services</h2></Reveal>
         <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {core.map((s, i) => (
@@ -99,7 +99,7 @@ export default async function Home() {
         <Link href="/services" className="arrow-link mt-6 inline-flex items-center gap-2 font-semibold text-navy underline">View the full catalogue <ArrowRight size={16} aria-hidden /></Link>
       </section>
 
-      <section className="mt-20 bg-navy-50 py-16">
+      <section className="mt-12 md:mt-14 bg-navy-50 py-10">
         <div className="container-x">
           <Reveal><h2 className="text-3xl">How an engagement runs</h2></Reveal>
           <ol className="relative mt-8 grid gap-4 md:grid-cols-4">
@@ -119,7 +119,7 @@ export default async function Home() {
 
       <div className="container-x"><TeamGallery title="How we work" start={2} /></div>
 
-      <section className="container-x mt-20" aria-labelledby="ind-h">
+      <section className="container-x mt-12 md:mt-14" aria-labelledby="ind-h">
         <Reveal className="max-w-2xl">
           <h2 id="ind-h" className="text-3xl">Industries we support</h2>
           <span aria-hidden className="mt-3 block h-1 w-12 rounded bg-gold" />
@@ -139,7 +139,7 @@ export default async function Home() {
         <ProofSection />
       </div>
 
-      <section className="container-x mt-20">
+      <section className="container-x mt-12 md:mt-14">
         <Reveal><h2 className="text-3xl">Markets</h2></Reveal>
         <div className="mt-6 grid gap-4 md:grid-cols-3">
           {seed.markets.map((m, n) => (
@@ -155,7 +155,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="container-x mt-20">
+      <section className="container-x mt-12 md:mt-14">
         <Reveal className="card flex flex-col items-start gap-4 md:flex-row md:items-center md:justify-between">
           <div><h2 className="text-3xl">Pricing</h2>
             <p className="mt-2 max-w-2xl text-ink-soft">Monthly outsourcing, dedicated capacity and one-off projects. Prices are published as NEXA approves them; until then each service shows its pricing basis.</p></div>
@@ -163,7 +163,7 @@ export default async function Home() {
         </Reveal>
       </section>
 
-      <section className="container-x mt-20 max-w-3xl">
+      <section className="container-x mt-12 md:mt-14 max-w-3xl">
         <Reveal><h2 className="text-3xl">Common questions</h2></Reveal>
         <div className="mt-6 divide-y divide-warm-300">
           {seed.coreFaqs.map((f) => (

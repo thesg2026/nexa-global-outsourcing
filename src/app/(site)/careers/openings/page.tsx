@@ -13,7 +13,7 @@ export default async function Openings({ searchParams }: { searchParams: Promise
   for (const k of ['department', 'location', 'employment_type', 'work_mode'] as const) if (sp[k]) list = list.filter((v) => v[k] === sp[k]);
 
   return (
-    <div className="container-x max-w-4xl py-14">
+    <div className="container-x max-w-4xl py-9 md:py-10">
       <h1 className="text-4xl">Open roles</h1>
       <form className="mt-6 flex gap-2" role="search"><label htmlFor="q" className="sr-only">Search roles</label>
         <input id="q" name="q" defaultValue={sp.q} className="input" placeholder="Search by title, department or location" /><button className="btn-outline">Search</button></form>

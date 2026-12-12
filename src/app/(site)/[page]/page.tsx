@@ -29,7 +29,7 @@ export default async function StaticPage({ params }: { params: Promise<{ page: s
   return (
     <>
       <PageHero title={p.title} eyebrow={slug === 'about' ? 'About' : slug === 'contact' ? 'Contact' : undefined} icon={slug === 'contact' ? Mail : slug === 'about' ? Info : slug === 'why-nexa' ? ShieldCheck : FileText} image={slug === 'about' ? images.about : slug === 'contact' ? images.contact : null} />
-    <div className="container-x py-14"><div className="max-w-3xl">
+    <div className="container-x py-9 md:py-10"><div className="max-w-3xl">
       <Blocks blocks={p.blocks} /></div>
       {slug === 'about' && <TeamGallery title="How we work" />}
       {slug === 'about' && <ProofSection />}

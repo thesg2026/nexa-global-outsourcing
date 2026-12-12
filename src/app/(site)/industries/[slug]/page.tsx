@@ -23,7 +23,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
   return (
     <>
       <PageHero title={i.name} intro={`Typical finance work: ${i.work}`} eyebrow="Industries" icon={iconFor.industry(i.slug)} image={images.industries[i.slug]} crumbs={[['Industries', '/industries']]} />
-    <div className="container-x max-w-4xl py-14">
+    <div className="container-x max-w-4xl py-9 md:py-10">
       <p className="mt-4 text-sm text-ink-soft">Example deliverables, related services and software for this sector are drafted for NEXA approval before launch.</p>
       <div className="mt-8 flex flex-wrap gap-3">
         <Link href="/services" className="btn-outline">Related services</Link>

@@ -18,14 +18,14 @@ export default async function Services() {
   return (
     <>
       <PageHero title="Outsourcing services" intro={seed.AUDIT_EXCLUSION} eyebrow="Services" icon={Briefcase}><Link href="/pricing" className="btn border border-white text-white hover:bg-white hover:text-navy">See pricing</Link></PageHero>
-    <div className="container-x py-14">
-      <h2 className="mt-12 text-2xl">Core services</h2>
+    <div className="container-x py-9 md:py-10">
+      <h2 className="text-2xl">Core services</h2>
       <ul className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {all.filter((s) => s.kind === 'core').map((s) => (
           <Reveal as="li" key={s.slug} className="card lift group"><IconTile icon={iconFor.service(s.slug)} /><h3 className="mt-3 text-lg"><Link href={`/services/${s.slug}`}>{s.name}</Link></h3><p className="mt-2 text-sm text-ink-soft">{s.summary}</p></Reveal>
         ))}
       </ul>
-      <h2 className="mt-12 text-2xl">Specialist workstreams</h2>
+      <h2 className="mt-10 text-2xl">Specialist workstreams</h2>
       <ul className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {[...pages].map(([slug, list]) => (
           <Reveal as="li" key={slug} className="card lift group"><IconTile icon={iconFor.service(slug)} /><h3 className="mt-3 text-lg"><Link href={`/services/${slug}`}>{seed.workstreamPages[slug] ?? slug}</Link></h3>

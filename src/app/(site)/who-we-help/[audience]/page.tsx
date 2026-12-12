@@ -24,7 +24,7 @@ export default async function Audience({ params }: { params: Promise<{ audience:
   return (
     <>
       <PageHero title={c.title} intro={c.body} eyebrow="Who we help" icon={audience === 'accounting-firms' ? Calculator : Building2} image={img} crumbs={[['Who we help', '/who-we-help/accounting-firms']]}><Link href={c.cta} className="btn-gold">{c.cta_label}</Link><Link href="/pricing#models" className="btn border border-white text-white hover:bg-white hover:text-navy">Compare engagement models</Link></PageHero>
-    <div className="container-x py-14">
+    <div className="container-x py-9 md:py-10">
       <FeatureGrid title={audience === 'accounting-firms' ? 'Why firms work with NEXA' : 'Why businesses work with NEXA'} items={[...audienceBenefits[audience].benefits]} cols={4} />
       <Steps title="How an engagement runs" items={deliverySteps} />
       <ServiceCards title="Services we are most often asked for" slugs={['monthly-bookkeeping', 'accounts-payable', 'accounts-receivable', 'month-end-year-end']} all={all} />

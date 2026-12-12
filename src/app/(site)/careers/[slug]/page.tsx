@@ -25,7 +25,7 @@ export default async function Vacancy({ params }: { params: Promise<{ slug: stri
     jobLocation: { '@type': 'Place', address: v.location },
   } : null;
   return (
-    <div className="container-x max-w-3xl py-14">
+    <div className="container-x max-w-3xl py-9 md:py-10">
       {ld && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, '\\u003c') }} />}
       <h1 className="text-4xl">{v.title}</h1>
       <p className="mt-2 text-sm text-ink-soft">{v.location} · {v.employment_type} · {v.work_mode}{v.working_hours && ` · ${v.working_hours}`}</p>

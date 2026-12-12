@@ -8,7 +8,7 @@ export default async function QuotePage({ searchParams }: { searchParams: Promis
   const sp = await searchParams;
   const services = (await getServices()).map((s) => ({ slug: s.slug, name: s.name }));
   return (
-    <div className="container-x max-w-3xl py-14">
+    <div className="container-x max-w-3xl py-9 md:py-10">
       <h1 className="text-4xl">{sp.type === 'partnership' ? 'Discuss white-label support' : 'Request a quote'}</h1>
       <p className="mt-3 text-ink-soft">Please do not include financial records or sensitive data in this form.</p>
       <QuoteForm services={services} models={seed.engagementModels.map((m) => ({ slug: m.slug, name: m.name }))}

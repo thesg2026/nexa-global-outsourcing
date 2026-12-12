@@ -23,9 +23,9 @@ export default async function Pricing() {
   return (
     <>
       <PageHero title="Pricing" intro="Amounts shown are in the currency stated beside each price. Taxes and third-party fees are noted on each rate. Where scope needs discovery, we quote after reviewing your records." eyebrow="Pricing" icon={Tag}></PageHero>
-    <div className="container-x py-14">
+    <div className="container-x py-9 md:py-10">
 
-      <h2 id="models" className="mt-12 text-2xl">Engagement models</h2>
+      <h2 id="models" className="text-2xl">Engagement models</h2>
       <div className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {seed.engagementModels.map((m) => (
           <Reveal key={m.slug} className="card lift group">
@@ -38,7 +38,7 @@ export default async function Pricing() {
         ))}
       </div>
 
-      <h2 className="mt-14 text-2xl">Service price list</h2>
+      <h2 className="mt-10 text-2xl">Service price list</h2>
       <ul className="mt-4 space-y-3 md:hidden">
         {services.map((s) => (
           <li key={s.slug} className="card">

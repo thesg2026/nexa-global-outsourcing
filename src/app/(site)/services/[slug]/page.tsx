@@ -38,8 +38,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   return (
     <>
       <PageHero title={title} eyebrow="Services" icon={iconFor.service(slug)} image={images.services[slug]} crumbs={[['Services', '/services']]}><Link href={quoteHref({ service: slug })} className="btn-gold">Request a quote</Link></PageHero>
-    <div className="container-x py-14">
-      <div className="mt-8 space-y-8">
+    <div className="container-x py-9 md:py-10">
+      <div className="space-y-6">
         {await Promise.all(items.map(async (s) => {
           const rates = await getRatesFor(s.slug);
           return (

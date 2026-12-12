@@ -14,7 +14,7 @@ export default async function Careers() {
   return (
     <>
       <PageHero title="Careers at NEXA" intro="Life at NEXA, learning and progression, working arrangements and hiring steps will be described here from facts NEXA approves." eyebrow="Careers" icon={Users} image={images.careers}><Link href="/careers/openings" className="btn-gold">See open roles</Link></PageHero>
-    <div className="container-x max-w-4xl py-14">
+    <div className="container-x max-w-4xl py-9 md:py-10">
       <h2 className="mt-10 text-2xl">Featured roles</h2>
       {open.length === 0 ? (
         <p className="mt-3 text-ink-soft">There are no open roles right now. Check back soon.</p>

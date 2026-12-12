@@ -66,9 +66,9 @@ export default async function SiteShell({ children }: { children: React.ReactNod
       <Header groups={groups} cta={nav.cta || 'Request a Quote'} />
       <main id="main">{children}</main>
 
-      <section aria-labelledby="footer-cta" className="relative isolate mt-24 overflow-hidden bg-navy-700 text-white">
+      <section aria-labelledby="footer-cta" className="relative isolate mt-12 overflow-hidden bg-navy-700 text-white">
         <div className="dots absolute inset-0 -z-10 opacity-40" aria-hidden />
-        <div className="container-x flex flex-col items-start justify-between gap-6 py-12 md:flex-row md:items-center">
+        <div className="container-x flex flex-col items-start justify-between gap-6 py-9 md:flex-row md:items-center">
           <div className="max-w-2xl">
             <h2 id="footer-cta" className="font-serif text-3xl !text-white">Ready to hand off your finance operation?</h2>
             <p className="mt-2 text-warm-300">Tell us about your records, software and volumes. We reply with a scoped quote, or a discovery call where the scope needs one.</p>
@@ -81,7 +81,7 @@ export default async function SiteShell({ children }: { children: React.ReactNod
       </section>
 
       <footer className="bg-navy text-warm">
-        <div className="container-x grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div className="container-x grid gap-10 py-9 md:py-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
             <Link href="/" className="flex items-center gap-2" aria-label="NEXA home">
               <span aria-hidden className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-gold font-serif text-lg font-semibold text-navy">N</span>

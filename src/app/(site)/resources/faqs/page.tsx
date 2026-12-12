@@ -11,7 +11,7 @@ export default async function Faqs() {
   // FAQ structured data only when the same questions are visible on the page.
   const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
   return (
-    <div className="container-x max-w-3xl py-14">
+    <div className="container-x max-w-3xl py-9 md:py-10">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, '\\u003c') }} />
       <h1 className="text-4xl">Frequently asked questions</h1>
       <div className="mt-8 divide-y divide-warm-300">

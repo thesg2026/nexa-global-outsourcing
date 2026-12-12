@@ -26,7 +26,7 @@ export default async function MarketPage({ params }: { params: Promise<{ market:
   return (
     <>
       <PageHero title={`NEXA for ${m.name}`} intro={m.example} eyebrow="Market" icon={MapPin} image={images.markets[m.slug as 'au' | 'uk' | 'us']} crumbs={[['Markets', '/markets']]}><Link href={quoteHref({ market: m.slug })} className="btn-gold">Get a quote for {m.name}</Link></PageHero>
-    <div className="container-x max-w-4xl py-14">
+    <div className="container-x max-w-4xl py-9 md:py-10">
       <section className="card mt-8">
         <h2 className="text-2xl">Your relationship team</h2>
         <p className="mt-2 text-ink-soft">A market relationship lead owns onboarding, scope changes, check-ins and escalations, and coordinates the delivery specialists.</p>

@@ -19,7 +19,7 @@ export default async function ResourcePage({ params }: { params: Promise<{ kind:
   const r = await find(kind, slug);
   if (!r) notFound();
   return (
-    <article className="container-x max-w-3xl py-14">
+    <article className="container-x max-w-3xl py-9 md:py-10">
       <Link href="/resources" className="text-sm underline">All resources</Link>
       <h1 className="mt-3 mb-6 text-4xl">{r.title}</h1>
       <Blocks blocks={r.blocks} />

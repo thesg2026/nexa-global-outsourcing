@@ -19,7 +19,7 @@ export function SectionHead({ title, intro, id }: { title: string; intro?: strin
 /** Numbered process steps with icons. */
 export function Steps({ items, title, intro }: { items: Feature[]; title: string; intro?: string }) {
   return (
-    <section className="mt-16" aria-label={title}>
+    <section className="mt-10 md:mt-12" aria-label={title}>
       <SectionHead title={title} intro={intro} />
       <ol className={`mt-6 grid gap-4 sm:grid-cols-2 ${items.length >= 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'}`}>
         {items.map(({ icon, title: t, text }, n) => (
@@ -38,7 +38,7 @@ export function Steps({ items, title, intro }: { items: Feature[]; title: string
 export function FeatureGrid({ items, title, intro, cols = 3 }: { items: Feature[]; title: string; intro?: string; cols?: 2 | 3 | 4 }) {
   const c = cols === 4 ? 'lg:grid-cols-4' : cols === 2 ? 'lg:grid-cols-2' : 'lg:grid-cols-3';
   return (
-    <section className="mt-16" aria-label={title}>
+    <section className="mt-10 md:mt-12" aria-label={title}>
       <SectionHead title={title} intro={intro} />
       <ul className={`mt-6 grid gap-4 sm:grid-cols-2 ${c}`}>
         {items.map(({ icon, title: t, text }, n) => (
@@ -66,12 +66,12 @@ export function Checklist({ title, items }: { title: string; items: string[] }) 
 }
 
 export function TwoLists({ left, right }: { left: { title: string; items: string[] }; right: { title: string; items: string[] } }) {
-  return <section className="mt-16 grid gap-4 md:grid-cols-2"><Checklist {...left} /><Checklist {...right} /></section>;
+  return <section className="mt-10 md:mt-12 grid gap-4 md:grid-cols-2"><Checklist {...left} /><Checklist {...right} /></section>;
 }
 
 export function FaqList({ items, title = 'Common questions' }: { items: { q: string; a: string }[]; title?: string }) {
   return (
-    <section className="mt-16 max-w-3xl" aria-label={title}>
+    <section className="mt-10 md:mt-12 max-w-3xl" aria-label={title}>
       <SectionHead title={title} />
       <div className="mt-6 divide-y divide-warm-300 rounded-card bg-white px-5 shadow-card">
         {items.map((f) => (
@@ -87,7 +87,7 @@ export function FaqList({ items, title = 'Common questions' }: { items: { q: str
 
 export function CtaBand({ title, text, href, label, secondary }: { title: string; text?: string; href: string; label: string; secondary?: { href: string; label: string } }) {
   return (
-    <Reveal className="mt-16 rounded-card bg-navy p-8 text-white md:p-10">
+    <Reveal className="mt-10 md:mt-12 rounded-card bg-navy p-8 text-white md:p-10">
       <div className="flex flex-col items-start justify-between gap-5 md:flex-row md:items-center">
         <div className="max-w-xl"><h2 className="font-serif text-2xl !text-white md:text-3xl">{title}</h2>{text && <p className="mt-2 text-warm-300">{text}</p>}</div>
         <div className="flex flex-wrap gap-3">
@@ -107,7 +107,7 @@ export function ServiceCards({ slugs, all, title, intro }: { slugs: string[]; al
   const list = slugs.map((sl) => all.find((s) => s.slug === sl)).filter((s): s is Service => !!s);
   if (!list.length) return null;
   return (
-    <section className="mt-16" aria-label={title}>
+    <section className="mt-10 md:mt-12" aria-label={title}>
       <SectionHead title={title} intro={intro} />
       <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {list.map((s, n) => (
@@ -131,7 +131,7 @@ export function ProofSection() {
   const { stats, clients, testimonials, credentials } = proof;
   if (!stats.length && !clients.length && !testimonials.length && !credentials.length) return null;
   return (
-    <section className="mt-16" aria-label="Track record">
+    <section className="mt-10 md:mt-12" aria-label="Track record">
       <SectionHead title="Our track record" />
       {stats.length > 0 && (
         <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -161,7 +161,7 @@ export type Problem = { icon: LucideIcon; problem: string; answer: string; href:
 /** "If this is your situation" cards: each pairs a common finance problem with the NEXA service that addresses it. */
 export function ProblemSolver({ items, title = 'Whatever is slowing your finance team down', intro }: { items: Problem[]; title?: string; intro?: string }) {
   return (
-    <section className="mt-16" aria-label={title}>
+    <section className="mt-10 md:mt-12" aria-label={title}>
       <SectionHead title={title} intro={intro} />
       <ul className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {items.map(({ icon, problem, answer, href }, n) => (
@@ -180,7 +180,7 @@ export function ProblemSolver({ items, title = 'Whatever is slowing your finance
 /** Image beside text, used for "Delivered from Nepal" style storytelling blocks. */
 export function Split({ title, children, img, flip = false }: { title: string; children: React.ReactNode; img: { src: string; width: number; height: number } | null; flip?: boolean }) {
   return (
-    <section className="mt-16 grid items-center gap-8 lg:grid-cols-2" aria-label={title}>
+    <section className="mt-10 md:mt-12 grid items-center gap-8 lg:grid-cols-2" aria-label={title}>
       <Reveal className={flip ? 'lg:order-2' : ''}><h2 className="text-3xl">{title}</h2><span aria-hidden className="mt-3 block h-1 w-12 rounded bg-gold" /><div className="mt-4 space-y-3 text-ink-soft">{children}</div></Reveal>
       {img && <Reveal delay={100}><Image src={img.src} alt="" width={img.width} height={img.height} sizes="(min-width: 1024px) 50vw, 100vw" className="h-auto w-full rounded-card object-cover shadow-card" /></Reveal>}
     </section>
