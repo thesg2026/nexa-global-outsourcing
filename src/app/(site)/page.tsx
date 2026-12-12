@@ -11,6 +11,9 @@ import { proof } from '@/content/proof';
 import { BadgeCheck } from 'lucide-react';
 import { FeatureGrid, ProblemSolver, Split, ProofSection, SoftwareSection } from '@/components/sections';
 import { whyNexa, problems, faqGroups } from '@/content/details';
+import Band from '@/components/Band';
+import SoftwareMarquee from '@/components/SoftwareMarquee';
+import NewsletterBand from '@/components/NewsletterBand';
 import CountUp from '@/components/CountUp';
 import { softwares } from '@/content/softwares';
 import IndustryExplorer from '@/components/IndustryExplorer';
@@ -57,27 +60,35 @@ export default async function Home() {
               {proof.credentials.slice(0, 2).map((c) => (<span key={c.title} className="inline-flex items-center gap-1.5"><BadgeCheck size={16} aria-hidden className="text-gold" />{c.title}</span>))}
             </p>
           </div>
-          <aside aria-label="NEXA at a glance" className="w-full max-w-md justify-self-center rounded-2xl border border-white/20 bg-navy/60 p-6 text-white shadow-card backdrop-blur-md lg:justify-self-end">
-            <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-gold"><ShieldCheck size={14} aria-hidden />{SITE.historyLine}</p>
-            <p className="mt-3 font-serif text-6xl leading-none text-white"><CountUp to={yearsServing} suffix="+" /><span className="ml-2 align-middle text-base font-sans text-warm-300">years</span></p>
-            <p className="mt-1 text-sm text-warm-300">Outsourced accounting and finance, from Nepal to Australia, the UK and the US.</p>
-            <ul className="mt-5 grid grid-cols-2 gap-3 border-t border-white/15 pt-5">
+          <aside aria-label="NEXA at a glance" className="w-full max-w-md justify-self-center overflow-hidden rounded-3xl border border-white/20 bg-navy/70 text-white shadow-card backdrop-blur-md lg:justify-self-end">
+            <div className="bg-gradient-to-br from-gold to-gold-600 px-6 py-5 text-navy">
+              <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest"><ShieldCheck size={14} aria-hidden />{SITE.historyLine}</p>
+              <div className="mt-2 flex items-end justify-between gap-4">
+                <p className="font-serif text-6xl leading-none sm:text-7xl">2020</p>
+                <p className="pb-1 text-right"><span className="block font-serif text-3xl leading-none"><CountUp to={yearsServing} suffix="+" /></span><span className="text-[11px] font-bold uppercase tracking-wide">years of service</span></p>
+              </div>
+            </div>
+            <ul className="grid grid-cols-2 divide-x divide-y divide-white/10 border-b border-white/10">
               {stats.map(({ icon: Icon, n, label }) => (
-                <li key={label} className="rounded-xl bg-white/5 p-3">
-                  <Icon size={16} aria-hidden className="text-gold" />
-                  <p className="mt-1 font-serif text-3xl"><CountUp to={n} /></p>
-                  <p className="text-[11px] uppercase tracking-wide text-warm-300">{label}</p>
+                <li key={label} className="flex items-center gap-3 p-4">
+                  <span aria-hidden className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gold/15 text-gold"><Icon size={18} /></span>
+                  <span><span className="block font-serif text-3xl leading-none"><CountUp to={n} /></span><span className="mt-1 block text-[11px] uppercase tracking-wide text-warm-300">{label}</span></span>
                 </li>
               ))}
               {proof.stats.slice(0, 2).map((st) => (
-                <li key={st.label} className="rounded-xl bg-gold/15 p-3"><BadgeCheck size={16} aria-hidden className="text-gold" /><p className="mt-1 font-serif text-3xl">{st.value}</p><p className="text-[11px] uppercase tracking-wide text-warm-300">{st.label}</p></li>
+                <li key={st.label} className="flex items-center gap-3 bg-gold/10 p-4">
+                  <span aria-hidden className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gold/20 text-gold"><BadgeCheck size={18} /></span>
+                  <span><span className="block font-serif text-3xl leading-none">{st.value}</span><span className="mt-1 block text-[11px] uppercase tracking-wide text-warm-300">{st.label}</span></span>
+                </li>
               ))}
             </ul>
+            <p className="px-6 py-4 text-xs text-warm-300">Outsourced accounting and finance, delivered from Nepal to Australia, the UK and the US.</p>
           </aside>
         </div>
       </HeroSlideshow>
 
-      <section className="container-x mt-10 md:mt-12 grid gap-6 md:grid-cols-2" aria-labelledby="paths">
+      <Band tone="white">
+      <section className="grid gap-6 md:grid-cols-2" aria-labelledby="paths">
         <h2 id="paths" className="sr-only">Choose your path</h2>
         <Reveal className="card lift group">
           <div className="flex items-start gap-4"><IconTile icon={Calculator} />
@@ -92,8 +103,34 @@ export default async function Home() {
           <div className="mt-5 flex flex-wrap gap-3"><Link className="btn-gold" href="/who-we-help/businesses">See outsourced finance</Link><Link className="btn-outline" href="/pricing#models">Compare models</Link></div>
         </Reveal>
       </section>
+      </Band>
 
-      <section className="container-x mt-12 md:mt-14" aria-labelledby="models-h">
+      <Band tone="warm">
+      <section className="mt-12 md:mt-14">
+        <Reveal><h2 className="text-3xl">Core services</h2></Reveal>
+        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {core.map((s, i) => (
+            <Reveal as="li" key={s.slug} delay={(i % 4) * 80} className="card lift group">
+              <IconTile icon={iconFor.service(s.slug)} />
+              <h3 className="mt-4 text-lg"><Link href={`/services/${s.slug}`} className="hover:text-gold-600">{s.name}</Link></h3>
+              <p className="mt-2 text-sm text-ink-soft">{s.deliverables.slice(0, 3).join(', ')}.</p>
+            </Reveal>
+          ))}
+        </ul>
+        <Link href="/services" className="arrow-link mt-6 inline-flex items-center gap-2 font-semibold text-navy underline">View the full catalogue <ArrowRight size={16} aria-hidden /></Link>
+      </section>
+      </Band>
+
+      <Band tone="mist">
+      <div><ProblemSolver items={problems} /></div>
+      </Band>
+
+      <Band tone="white">
+      <div><FeatureGrid title="Why NEXA" intro="One accountable team, a review step before handoff, and clear roles for you and for us." items={whyNexa} /></div>
+      </Band>
+
+      <Band tone="warm">
+      <section className="mt-12 md:mt-14" aria-labelledby="models-h">
         <Reveal className="max-w-2xl"><h2 id="models-h" className="text-3xl">Ways to work with NEXA</h2><span aria-hidden className="mt-3 block h-1 w-12 rounded bg-gold" /><p className="mt-3 text-ink-soft">Choose the engagement that fits. Each is scoped and quoted for you.</p></Reveal>
         <ul className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {seed.engagementModels.map((m, n) => (
@@ -107,27 +144,11 @@ export default async function Home() {
           ))}
         </ul>
       </section>
+      </Band>
 
-      <div className="container-x"><ProblemSolver items={problems} /></div>
-
-      <div className="container-x"><FeatureGrid title="Why NEXA" intro="One accountable team, a review step before handoff, and clear roles for you and for us." items={whyNexa} /></div>
-
-      <section className="container-x mt-12 md:mt-14">
-        <Reveal><h2 className="text-3xl">Core services</h2></Reveal>
-        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {core.map((s, i) => (
-            <Reveal as="li" key={s.slug} delay={(i % 4) * 80} className="card lift group">
-              <IconTile icon={iconFor.service(s.slug)} />
-              <h3 className="mt-4 text-lg"><Link href={`/services/${s.slug}`} className="hover:text-gold-600">{s.name}</Link></h3>
-              <p className="mt-2 text-sm text-ink-soft">{s.deliverables.slice(0, 3).join(', ')}.</p>
-            </Reveal>
-          ))}
-        </ul>
-        <Link href="/services" className="arrow-link mt-6 inline-flex items-center gap-2 font-semibold text-navy underline">View the full catalogue <ArrowRight size={16} aria-hidden /></Link>
-      </section>
-
-      <section className="mt-12 md:mt-14 bg-navy-50 py-10">
-        <div className="container-x">
+      <Band tone="mist">
+      <section>
+        <div>
           <Reveal><h2 className="text-3xl">How an engagement runs</h2></Reveal>
           <ol className="relative mt-8 grid gap-4 md:grid-cols-4">
             {steps.map(({ icon: Icon, title, text }, n) => (
@@ -143,9 +164,11 @@ export default async function Home() {
           </ol>
         </div>
       </section>
+      </Band>
 
-      <section className="mt-12 bg-navy-50 py-10 md:mt-14" aria-labelledby="rhythm-h">
-        <div className="container-x">
+      <Band tone="white">
+      <section aria-labelledby="rhythm-h">
+        <div>
           <Reveal className="max-w-2xl"><h2 id="rhythm-h" className="text-3xl">A typical monthly rhythm</h2><span aria-hidden className="mt-3 block h-1 w-12 rounded bg-gold" /><p className="mt-3 text-ink-soft">Exact dates and deliverables are set in your scope. This is the pattern most engagements follow.</p></Reveal>
           <ol className="mt-6 grid gap-4 md:grid-cols-4">
             {[[FileText, 'During the month', 'Transactions are coded, bills and invoices processed, and queries sent to you in one list.'], [Banknote, 'Before month-end', 'Bank and card accounts are reconciled and outstanding items are chased.'], [ClipboardCheck, 'Month-end close', 'Accruals, adjustments and checks run to the agreed checklist, then a reviewer signs off the work.'], [LineChart, 'Reporting and handoff', 'You receive your reports and a documented handoff, with a short check-in with your relationship lead.']].map(([I, t, d], n) => {
@@ -155,10 +178,10 @@ export default async function Home() {
           </ol>
         </div>
       </section>
+      </Band>
 
-      <div className="container-x"><TeamGallery title="How we work" start={2} /></div>
-
-      <section className="container-x mt-12 md:mt-14" aria-labelledby="ind-h">
+      <Band tone="warm">
+      <section className="mt-12 md:mt-14" aria-labelledby="ind-h">
         <Reveal className="max-w-2xl">
           <h2 id="ind-h" className="text-3xl">Industries we support</h2>
           <span aria-hidden className="mt-3 block h-1 w-12 rounded bg-gold" />
@@ -168,8 +191,11 @@ export default async function Home() {
           <IndustryExplorer groups={seed.industryGroups} items={seed.industries.map((i) => ({ slug: i.slug, name: i.name, work: i.work, group: i.group, img: images.industries[i.slug] ? { src: images.industries[i.slug]!.src, width: images.industries[i.slug]!.width, height: images.industries[i.slug]!.height } : null }))} />
         </div>
       </section>
+      </Band>
 
-      <div className="container-x">
+      <Band tone="white">
+      <div><TeamGallery title="How we work" start={2} /></div>
+      <div>
         <Split title="Delivered from Nepal, led in your market" img={images.markets.np}>
           <p>NEXA’s delivery teams work from Nepal. In each market you work with a relationship lead who owns onboarding, scope changes, check-ins and escalations, so there is one person to talk to.</p>
           <p>Work is produced by specialists and checked by a reviewer before it reaches you. You keep final approval for payments and statutory sign-off.</p>
@@ -177,8 +203,10 @@ export default async function Home() {
         </Split>
         <ProofSection />
       </div>
+      </Band>
 
-      <section className="container-x mt-12 md:mt-14">
+      <Band tone="mist">
+      <section className="mt-12 md:mt-14">
         <Reveal><h2 className="text-3xl">Markets</h2></Reveal>
         <div className="mt-6 grid gap-4 md:grid-cols-3">
           {seed.markets.map((m, n) => (
@@ -194,18 +222,24 @@ export default async function Home() {
           ))}
         </div>
       </section>
+      </Band>
 
-      <section className="container-x mt-12 md:mt-14">
+      <Band tone="navy">
+      <SoftwareMarquee />
+      </Band>
+
+      <Band tone="gold">
+      <section className="mt-12 md:mt-14">
         <Reveal className="card flex flex-col items-start gap-4 md:flex-row md:items-center md:justify-between">
           <div><h2 className="text-3xl">Pricing</h2>
             <p className="mt-2 max-w-2xl text-ink-soft">Monthly outsourcing, dedicated capacity and one-off projects. Prices are published as NEXA approves them; until then each service shows its pricing basis.</p></div>
           <Link href="/pricing" className="btn-gold arrow-link gap-2">See pricing <ArrowRight size={16} aria-hidden /></Link>
         </Reveal>
       </section>
+      </Band>
 
-      <div className="container-x"><SoftwareSection /></div>
-
-      <section className="container-x mt-12 md:mt-14 max-w-3xl">
+      <Band tone="white">
+      <section className="max-w-3xl">
         <Reveal><h2 className="text-3xl">Common questions</h2></Reveal>
         <div className="mt-6 divide-y divide-warm-300">
           {[...seed.coreFaqs, ...faqGroups[0].items.slice(0, 3), ...faqGroups[3].items.slice(0, 2)].map((f) => (
@@ -214,6 +248,9 @@ export default async function Home() {
         </div>
         <div className="mt-8 flex flex-wrap gap-3"><Link href="/resources/faqs" className="btn-outline">See all FAQs</Link><Link href={quoteHref()} className="btn-gold">Request a Quote</Link></div>
       </section>
+      </Band>
+
+      <NewsletterBand />
     </>
   );
 }

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { Menu, X, ChevronDown, ArrowRight, Briefcase, Users, Factory, Globe, Tag, Info, MapPin, Building2, Calculator } from 'lucide-react';
+import { Menu, X, ChevronDown, ArrowRight, MapPin, Building2, Calculator } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { quoteHref } from '@/lib/site';
 import { iconFor } from '@/components/icons';
@@ -13,7 +13,6 @@ type Kind = 'service' | 'industry' | 'market' | 'audience';
 type Feature = { src: string; width: number; height: number; title: string; text: string; href: string };
 type Group = { label: string; href: string; icon?: string; feature?: Feature; columns?: { title: string; kind?: Kind; wide?: boolean; items: Item[] }[] };
 
-const GROUP_ICONS: Record<string, LucideIcon> = { services: Briefcase, who: Users, industries: Factory, markets: Globe, pricing: Tag, about: Info };
 
 function itemIcon(kind: Kind | undefined, href: string): LucideIcon | null {
   const slug = href.split('/').filter(Boolean).pop() ?? '';
@@ -68,9 +67,8 @@ export default function Header({ groups, cta = 'Request a Quote' }: { groups: Gr
 
         <nav aria-label="Primary" className="hidden items-center gap-0.5 lg:flex">
           {groups.map((g) => {
-            const Icon = g.icon ? GROUP_ICONS[g.icon] : undefined;
             const on = active(g);
-            const cls = `flex min-h-11 items-center gap-1.5 rounded-lg px-3 text-sm font-medium transition-colors hover:bg-gold-100 hover:text-navy ${on ? 'text-navy' : 'text-ink-soft'}`;
+            const cls = `flex min-h-11 items-center gap-1.5 rounded-lg px-3.5 text-sm font-bold tracking-wide transition-colors hover:bg-gold-100 hover:text-navy ${on ? 'text-navy' : 'text-navy/80'}`;
             const underline = <span aria-hidden className={`absolute inset-x-3 -bottom-px h-0.5 rounded bg-gold transition-opacity ${on ? 'opacity-100' : 'opacity-0'}`} />;
             return g.columns ? (
               <div key={g.label} className="flex h-16 items-center" onMouseEnter={() => hoverOpen(g.label)} onMouseLeave={hoverClose}
@@ -80,7 +78,7 @@ export default function Header({ groups, cta = 'Request a Quote' }: { groups: Gr
                   onClick={() => { clear(); setOpen(open === g.label ? null : g.label); }}
                   onKeyDown={(e) => { if (e.key === 'ArrowDown') { e.preventDefault(); setOpen(g.label); focusFirst(g.label); } }}
                   className={`${cls} relative`}>
-                  {Icon && <Icon size={16} aria-hidden className="text-gold-600" />}{g.label}
+                  {g.label}
                   <ChevronDown size={14} aria-hidden className={`transition-transform ${open === g.label ? 'rotate-180' : ''}`} />{underline}
                 </button>
                 {open === g.label && (
@@ -132,7 +130,7 @@ export default function Header({ groups, cta = 'Request a Quote' }: { groups: Gr
               </div>
             ) : (
               <Link key={g.label} href={g.href} className={`${cls} relative`} aria-current={on ? 'page' : undefined}>
-                {Icon && <Icon size={16} aria-hidden className="text-gold-600" />}{g.label}{underline}
+                {g.label}{underline}
               </Link>
             );
           })}
@@ -150,13 +148,12 @@ export default function Header({ groups, cta = 'Request a Quote' }: { groups: Gr
         <nav aria-label="Mobile" className="hdr-in container-x max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-warm-300 pb-6 lg:hidden">
           <ul className="divide-y divide-warm-300">
             {groups.map((g) => {
-              const Icon = g.icon ? GROUP_ICONS[g.icon] : undefined;
-              const exp = mobileOpen === g.label;
+                const exp = mobileOpen === g.label;
               return (
                 <li key={g.label}>
                   <div className="flex items-center">
-                    <Link href={g.href} className="flex min-h-12 flex-1 items-center gap-3 text-base font-medium text-navy">
-                      {Icon && <Icon size={18} aria-hidden className="text-gold-600" />}{g.label}
+                    <Link href={g.href} className="flex min-h-12 flex-1 items-center gap-3 text-base font-bold text-navy">
+                      {g.label}
                     </Link>
                     {g.columns && (
                       <button className="inline-flex h-12 w-12 items-center justify-center" aria-expanded={exp} aria-label={`${exp ? 'Hide' : 'Show'} ${g.label} links`} onClick={() => setMobileOpen(exp ? null : g.label)}>

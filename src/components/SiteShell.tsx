@@ -18,22 +18,55 @@ export default async function SiteShell({ children }: { children: React.ReactNod
   services.filter((s) => s.kind === 'workstream').forEach((s) => pages.set(s.page, seed.workstreamPages[s.page] ?? s.page));
   const grouped = Object.entries(seed.industryGroups);
 
+  const bySlug = (slugs: string[]) => slugs.map((sl) => core.find((c) => c.slug === sl)).filter((c): c is NonNullable<typeof c> => !!c);
+  const placed = new Set<string>();
+  const col = (title: string, slugs: string[]) => { const items = bySlug(slugs); items.forEach((c) => placed.add(c.slug)); return { title, kind: 'service' as const, items: items.map((c) => ({ label: c.name, href: `/services/${c.slug}`, desc: c.summary })) }; };
+  const serviceColumns = [
+    col('Bookkeeping and accounts', ['monthly-bookkeeping', 'reconciliations', 'catch-up-cleanup-migrations', 'accounts-payable', 'accounts-receivable']),
+    col('Close and reporting', ['payroll-support', 'month-end-year-end', 'financial-reporting', 'budgeting-cash-flow']),
+    { title: 'Advisory and systems', kind: 'service' as const, items: core.filter((c) => !placed.has(c.slug)).map((c) => ({ label: c.name, href: `/services/${c.slug}`, desc: c.summary })) },
+    { title: 'Specialist workstreams', kind: 'service' as const, items: [...pages].map(([slug, label]) => ({ label, href: `/services/${slug}` })) },
+  ];
   const nav = await getNav();
   const base: React.ComponentProps<typeof Header>['groups'] = [
-    { label: 'Services', icon: 'services', href: '/services', columns: [
-      { title: 'Core services', kind: 'service', wide: true, items: core.map((s) => ({ label: s.name, href: `/services/${s.slug}`, desc: s.summary })) },
-      { title: 'Specialist workstreams', kind: 'service', items: [...pages].map(([slug, label]) => ({ label, href: `/services/${slug}` })) },
-    ] },
+    { label: 'Services', icon: 'services', href: '/services', columns: serviceColumns },
     { label: 'Who We Help', icon: 'who', href: '/who-we-help/accounting-firms', columns: [
-      { title: 'Audience', kind: 'audience', items: [
-        { label: 'For Accounting Firms', href: '/who-we-help/accounting-firms' },
-        { label: 'For Businesses', href: '/who-we-help/businesses' },
+      { title: 'Accounting firms', kind: 'audience', items: [
+        { label: 'White-label delivery', href: '/who-we-help/accounting-firms' },
+        { label: 'Dedicated teams', href: '/services/white-label-dedicated-teams' },
+        { label: 'Overflow and seasonal capacity', href: '/who-we-help/accounting-firms' },
+        { label: 'Compare engagement models', href: '/pricing#models' },
+      ] },
+      { title: 'Businesses', kind: 'audience', items: [
+        { label: 'Outsourced finance operations', href: '/who-we-help/businesses' },
+        { label: 'Monthly bookkeeping', href: '/services/monthly-bookkeeping' },
+        { label: 'Fractional controller or CFO', href: '/services/virtual-controller-cfo' },
+        { label: 'Catch-up and cleanup', href: '/services/catch-up-cleanup-migrations' },
+      ] },
+      { title: 'Getting started', kind: 'service', items: [
+        { label: 'Request a quote', href: '/request-a-quote' },
+        { label: 'Talk to us', href: '/contact' },
+        { label: 'Frequently asked questions', href: '/resources/faqs' },
+        { label: 'Pricing', href: '/pricing' },
       ] },
     ] },
     { label: 'Industries', icon: 'industries', href: '/industries', columns: grouped.slice(0, 6).map(([g, title]) => ({
       title, kind: 'industry' as const, items: seed.industries.filter((i) => i.group === g).map((i) => ({ label: i.name, href: `/industries/${i.slug}` })),
     })).slice(0, 4) },
-    { label: 'Markets', icon: 'markets', href: '/markets', columns: [{ title: 'Markets', kind: 'market', items: seed.markets.map((m) => ({ label: m.name, href: `/markets/${m.path}` })) }] },
+    { label: 'Markets', icon: 'markets', href: '/markets', columns: [
+      ...seed.markets.map((m) => ({ title: m.name, kind: 'market' as const, items: [
+        { label: `NEXA for ${m.name}`, href: `/markets/${m.path}` },
+        { label: 'Get a quote', href: `/request-a-quote?market=${m.slug}` },
+        { label: 'Request a callback', href: '/contact' },
+        { label: 'FAQs', href: '/resources/faqs' },
+      ] })),
+      { title: 'Delivered from Nepal', kind: 'service' as const, items: [
+        { label: 'About NEXA', href: '/about' },
+        { label: 'Why NEXA', href: '/why-nexa' },
+        { label: 'Careers', href: '/careers' },
+        { label: 'Contact', href: '/contact' },
+      ] },
+    ] },
     { label: 'Pricing', icon: 'pricing', href: '/pricing' },
     { label: 'About', icon: 'about', href: '/about' },
   ];
