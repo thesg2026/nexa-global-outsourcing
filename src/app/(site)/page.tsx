@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowRight, Factory, Globe, Layers, Building2, Calculator, ClipboardCheck, KeyRound, Search, ShieldCheck, Workflow, MapPin } from 'lucide-react';
 import { getServices, seed } from '@/lib/data';
 import { SITE, quoteHref } from '@/lib/site';
@@ -106,6 +107,31 @@ export default async function Home() {
       </section>
 
       <div className="container-x"><TeamGallery title="How we work" start={2} /></div>
+
+      <section className="mt-20" aria-labelledby="ind-h">
+        <div className="container-x flex items-end justify-between gap-4">
+          <Reveal><h2 id="ind-h" className="text-3xl">Industries we support</h2></Reveal>
+          <Link href="/industries" className="arrow-link hidden items-center gap-2 font-semibold text-navy underline sm:inline-flex">All industries <ArrowRight size={16} aria-hidden /></Link>
+        </div>
+        <ul className="mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 md:px-[max(1.25rem,calc((100vw-72rem)/2+1.25rem))]" tabIndex={0} aria-label="Industries, scroll sideways">
+          {seed.industries.filter((i) => images.industries[i.slug]).slice(0, 10).map((i) => {
+            const img = images.industries[i.slug]!;
+            const Icon = iconFor.industry(i.slug);
+            return (
+              <li key={i.slug} className="w-64 shrink-0 snap-start">
+                <Link href={`/industries/${i.slug}`} className="lift group relative block aspect-[4/5] overflow-hidden rounded-card bg-navy shadow-card">
+                  <Image src={img.src} alt="" fill sizes="256px" className="object-cover transition-transform duration-500 group-hover:scale-105" />
+                  <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-navy via-navy/30 to-transparent" />
+                  <span className="absolute inset-x-0 bottom-0 p-4 text-white">
+                    <Icon size={20} aria-hidden className="text-gold" />
+                    <span className="mt-1 block font-serif text-lg leading-snug">{i.name}</span>
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
 
       <section className="container-x mt-20">
         <Reveal><h2 className="text-3xl">Markets</h2></Reveal>
