@@ -18,6 +18,7 @@ export const images: {
   services: Record<string, Img>;
   industries: Record<string, Img>;
   models: Record<string, Img>;
+  team: Img[];
 } = {
   hero: { src: '/images/hero_and_core/hero_desktop_light_16x9.jpg', alt: 'A bright meeting room with a long timber table, navy chairs and a misty mountain view', width: 1376, height: 768 },
   about: { src: '/images/hero_and_core/about_why_nexa_workspace_3x2.jpg', alt: '', width: 1264, height: 848 },
@@ -101,4 +102,13 @@ export const images: {
     'one-off-accounting-projects': { src: '/images/services/engagement_one_off_projects_illust_16x9.jpg', alt: '', width: 1376, height: 768 },
     'fractional-controller-cfo': { src: '/images/services/engagement_fractional_cfo_office_16x9.jpg', alt: '', width: 1376, height: 768 },
   },
+  // Illustrative team photographs. Swap for real NEXA staff photos (with their written permission) when available.
+  team: [
+    { src: '/images/team/team_morning_standup_16x9.jpg', alt: 'Four colleagues in navy blazers reviewing a document together at a standing table', width: 1376, height: 768 },
+    { src: '/images/team/team_careers_mentoring_3x2.jpg', alt: 'Three colleagues gathered around a laptop showing a spreadsheet in a bright open office', width: 1264, height: 848 },
+    { src: '/images/team/team_two_analyst_review_3x2.jpg', alt: 'Two analysts reviewing figures together at a desk', width: 1264, height: 848 },
+    { src: '/images/team/team_boardroom_review_16x9.jpg', alt: 'Colleagues reviewing reports in a boardroom', width: 1376, height: 768 },
+    { src: '/images/team/team_client_video_call_16x9.jpg', alt: 'A team member on a video call with a client', width: 1376, height: 768 },
+    { src: '/images/team/team_delivery_pod_careers_3x2.jpg', alt: 'A delivery team working together in an office', width: 1264, height: 848 },
+  ],
 };

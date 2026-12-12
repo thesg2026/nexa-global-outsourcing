@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { images } from '@/content/images';
 import Picture from '@/components/Picture';
+import TeamGallery from '@/components/TeamGallery';
 import type { Metadata } from 'next';
 import { getVacancies, vacancyOpen } from '@/lib/data';
 
@@ -21,6 +22,7 @@ export default async function Careers() {
         <ul className="mt-4 space-y-3">{open.map((v) => <li key={v.id} className="card"><Link href={`/careers/${v.slug}`} className="font-semibold">{v.title}</Link><p className="text-sm text-ink-soft">{v.location} · {v.employment_type}</p></li>)}</ul>
       )}
       <Link href="/careers/openings" className="btn-gold mt-6">See all openings</Link>
+      <TeamGallery start={1} title="Life at NEXA" />
     </div>
   );
 }

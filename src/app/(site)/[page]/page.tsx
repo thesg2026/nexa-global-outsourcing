@@ -6,6 +6,7 @@ import { applyRedirect } from '@/lib/redirects';
 import Blocks from '@/components/Blocks';
 import { images } from '@/content/images';
 import Picture from '@/components/Picture';
+import TeamGallery from '@/components/TeamGallery';
 
 export const revalidate = 300;
 export const generateStaticParams = () => Object.keys(defaultPages).filter((p) => p !== 'home').map((page) => ({ page }));
@@ -25,6 +26,7 @@ export default async function StaticPage({ params }: { params: Promise<{ page: s
       {(slug === 'about' || slug === 'contact') && <div className="mb-8"><Picture img={slug === 'about' ? images.about : images.contact} priority sizes="(min-width: 768px) 768px, 100vw" /></div>}
       <h1 className="mb-6 text-4xl">{p.title}</h1>
       <Blocks blocks={p.blocks} />
+      {slug === 'about' && <TeamGallery title="How we work" />}
     </div>
   );
 }
